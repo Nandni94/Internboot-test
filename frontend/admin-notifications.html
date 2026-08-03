@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Add Notification - InternBoot Admin</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="css/premium-dashboard.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            color: #06163f;
+            padding: 24px;
+        }
+
+        .notification-page {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #06163f;
+            color: #ffffff;
+        }
+
+        .notification-header h1 {
+            font-size: 28px;
+            line-height: 1.15;
+            color: #ffffff !important;
+        }
+
+        .back-btn {
+            color: #0b3bbd;
+            background: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 10px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .notification-card {
+            padding: 20px;
+            margin-bottom: 22px;
+            background: #f4f5f1;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.12);
+            overflow-x: auto;
+        }
+
+        .notification-card h2 {
+            margin-bottom: 16px;
+            color: #06163f;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #172033;
+            font-weight: 800;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 12px;
+            border: 1px solid #d6deea;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #06163f;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0b3bbd;
+            box-shadow: 0 0 0 3px rgba(11, 59, 189, 0.12);
+        }
+
+        .primary-btn {
+            margin-top: 16px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 999px;
+            background: #0b3bbd;
+            color: #ffffff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .status-message {
+            min-height: 22px;
+            margin-top: 12px;
+            font-weight: 800;
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: #06163f;
+            color: #ffffff;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #dbe3ef;
+        }
+
+        td {
+            color: #06163f;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 14px;
+            }
+
+            .notification-header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .notification-header h1 {
+                font-size: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-btn,
+            .primary-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="notification-page" id="adminNotificationsPage">
+        <header class="notification-header">
+            <h1>Add Notification</h1>
+            <a class="back-btn" href="admindashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="notification-card" id="notificationPanel">
+            <h2>Send Student Notification</h2>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Target</label>
+                    <select id="notificationTargetType" onchange="toggleNotificationTarget()">
+                        <option value="all">All Students</option>
+                        <option value="course">Course</option>
+                        <option value="student">Selected Student</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="notificationStudentGroup" style="display: none;">
+                    <label>Student</label>
+                    <select id="notificationStudent"></select>
+                </div>
+
+                <div class="form-group" id="notificationCourseGroup" style="display: none;">
+                    <label>Course</label>
+                    <select id="notificationCourse"></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Notification Type</label>
+                    <select id="notificationType">
+                        <option value="dashboard_alert">Dashboard Alert</option>
+                        <option value="email_notification">Email Notification</option>
+                        <option value="test_reminder">Test Reminder</option>
+                        <option value="result_notification">Result Notification</option>
+                        <option value="extension_approval">Extra Time Approval</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Title</label>
+                    <input type="text" id="notificationTitle" placeholder="Enter notification title">
+                </div>
+
+                <div class="form-group full">
+                    <label>Message</label>
+                    <textarea id="notificationMessage" placeholder="Write message for student dashboard"></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label>Action URL</label>
+                    <input type="text" id="notificationActionUrl" placeholder="Optional link">
+                </div>
+            </div>
+
+            <button class="primary-btn" type="button" onclick="sendNotification()">Send Notification</button>
+            <p class="status-message" id="notificationMessageStatus"></p>
+        </section>
+
+        <section class="notification-card">
+            <h2>Recent Notifications</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Student</th>
+                        <th>Title</th>
+                        <th>Sent At</th>
+                    </tr>
+                </thead>
+                <tbody id="notificationTableBody">
+                    <tr>
+                        <td colspan="4">Loading notifications...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js?v=45"></script>
+</body>
+
+</html>
+

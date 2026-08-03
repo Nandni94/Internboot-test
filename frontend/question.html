@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Management</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg,  white, #f0f4ff);
+      padding: 30px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 25px;
+      background: #06163f;
+      color: #ffffff;
+      padding: 18px;
+    }
+
+    .top-bar h1 {
+      color: #ffffff;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .back-btn {
+      background: #ffffff;
+      color: #0b3bbd;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: rgba(244,245,241,0.95);
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.16);
+      overflow-x: auto;
+    }
+
+    .panel h2 {
+      color: #06163f;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border: 1px solid #d6deea;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      margin-top: 16px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: #0b3bbd;
+    }
+
+    .secondary-btn {
+      background: #64748b;
+    }
+
+    .action-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 999px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 2px;
+    }
+
+    .edit-btn {
+      background: #0b3bbd;
+    }
+
+    .delete-btn {
+      background: #dc2626;
+    }
+
+    table {
+      width: 100%;
+      min-width: 800px;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #06163f;
+      color: white;
+      padding: 14px;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      color: #06163f;
+    }
+
+    .status-message {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    @media(max-width: 600px) {
+      body {
+        padding: 14px;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .top-bar h1 {
+        font-size: 22px;
+      }
+
+      .back-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <h1>Question Management</h1>
+    <a href="admindashboard.html" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <section class="panel">
+    <h2 id="formTitle">Add Question</h2>
+
+    <input type="hidden" id="editQuestionId">
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Course</label>
+       <select id="questionCourse">
+    <option value="">Select Course</option>
+    <option value="1">Web Development</option>
+    <option value="2">Digital Marketing</option>
+    <option value="3">UI/UX Designer</option>
+    <option value="4">Sales</option>
+    <option value="5">HR</option>
+    <option value="6">Data Science</option>
+    <option value="7">Data Analyst</option>
+    <option value="8">Financial Analyst</option>
+    <option value="9">Software Development</option>
+    <option value="10">Portfolio Management</option>
+    <option value="11">Business Development</option>
+    <option value="12">Cyber Security</option>
+</select>
+      </div>
+
+      <div class="form-group">
+        <label>Question Type</label>
+        <select id="questionType">
+          <option value="mcq">MCQ</option>
+          <option value="fill_blanks">Fill In The Blank</option>
+          <option value="descriptive">Descriptive</option>
+          <option value="coding">Coding</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Marks</label>
+        <input type="number" id="questionMarks" value="1" min="1">
+      </div>
+
+      <div class="form-group full">
+        <label>Question</label>
+        <textarea id="questionText" placeholder="Enter question"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Option A</label>
+        <input type="text" id="optionA">
+      </div>
+
+      <div class="form-group">
+        <label>Option B</label>
+        <input type="text" id="optionB">
+      </div>
+
+      <div class="form-group">
+        <label>Option C</label>
+        <input type="text" id="optionC">
+      </div>
+
+      <div class="form-group">
+        <label>Option D</label>
+        <input type="text" id="optionD">
+      </div>
+
+      <div class="form-group full">
+        <label>Correct Answer</label>
+        <input type="text" id="correctAnswer" placeholder="Enter correct answer">
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="saveQuestion()">Save Question</button>
+    <button class="secondary-btn" onclick="resetQuestionForm()">Clear</button>
+
+    <p class="status-message" id="questionMessage"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Existing Questions</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Course</th>
+          <th>Type</th>
+          <th>Question</th>
+          <th>Marks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="questionTableBody"></tbody>
+    </table>
+  </section>
+<script>
+const API_BASE = "../backend/api";
+
+async function saveQuestion() {
+    const selectedCourse = document.getElementById("questionCourse").value;
+
+    const questionData = {
+        course_id: parseInt(selectedCourse),
+        question_type: document.getElementById("questionType").value,
+        question: document.getElementById("questionText").value.trim(),
+        option1: document.getElementById("optionA").value.trim(),
+        option2: document.getElementById("optionB").value.trim(),
+        option3: document.getElementById("optionC").value.trim(),
+        option4: document.getElementById("optionD").value.trim(),
+        correct_answer: document.getElementById("correctAnswer").value.trim(),
+        marks: parseInt(document.getElementById("questionMarks").value)
+    };
+
+    const msg = document.getElementById("questionMessage");
+
+    const response = await fetch(`${API_BASE}/add-question.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(questionData)
+    });
+
+    const result = await response.json();
+
+    if (result.status) {
+        msg.style.color = "green";
+        msg.innerText = "Question added successfully";
+
+        document.getElementById("questionText").value = "";
+        document.getElementById("optionA").value = "";
+        document.getElementById("optionB").value = "";
+        document.getElementById("optionC").value = "";
+        document.getElementById("optionD").value = "";
+        document.getElementById("correctAnswer").value = "";
+        document.getElementById("questionMarks").value = "1";
+
+        document.getElementById("questionCourse").value = selectedCourse;
+        loadQuestions();
+    } else {
+        msg.style.color = "red";
+        msg.innerText = result.message;
+    }
+}
+
+async function loadQuestions() {
+    const courseId = document.getElementById("questionCourse").value;
+    const tbody = document.getElementById("questionTableBody");
+
+    if (!courseId) {
+        tbody.innerHTML = `<tr><td colspan="6">Select course to view questions.</td></tr>`;
+        return;
+    }
+
+    const response = await fetch(`${API_BASE}/getquestion.php?course_id=${courseId}`);
+    const result = await response.json();
+
+    if (!result.status || result.questions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6">No questions found.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = result.questions.map((q, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${result.course}</td>
+            <td>${q.question_type}</td>
+            <td>${q.question}</td>
+            <td>${q.marks}</td>
+            <td>-</td>
+        </tr>
+    `).join("");
+}
+
+function resetQuestionForm() {
+    document.getElementById("questionCourse").value = "";
+    document.getElementById("questionType").value = "mcq";
+    document.getElementById("questionText").value = "";
+    document.getElementById("optionA").value = "";
+    document.getElementById("optionB").value = "";
+    document.getElementById("optionC").value = "";
+    document.getElementById("optionD").value = "";
+    document.getElementById("correctAnswer").value = "";
+    document.getElementById("questionMarks").value = "1";
+    document.getElementById("questionMessage").innerText = "";
+    document.getElementById("questionTableBody").innerHTML = "";
+}
+</script>
+</body>
+</html>

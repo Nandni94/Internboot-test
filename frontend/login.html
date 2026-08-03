@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>InternBoot Login</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7fc;
+            --surface-color: rgba(255, 255, 255, 0.75);
+            --surface-border: rgba(255, 255, 255, 0.6);
+            --primary: #0b3bbd;
+            --primary-glow: rgba(11, 59, 189, 0.25);
+            --secondary: #2f80ff;
+            --text-main: #07111f;
+            --text-muted: #536070;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Center vertically for a cleaner login */
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* 3D Animated Background */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            z-index: -2;
+            background-image:
+                radial-gradient(circle at 30% 70%, rgba(47, 128, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(11, 59, 189, 0.05), transparent 30%);
+            animation: bgPulse 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.2) translate(5%, 5%);
+            }
+        }
+
+        .auth-shell {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            perspective: 1200px;
+        }
+
+        .auth-brand-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: slideRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes slideRight {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .brand-lockup span {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 30px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .auth-brand-panel h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            font-weight: 800;
+            color: #07111f;
+        }
+
+        .auth-feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .auth-feature-grid div {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #dce7f5;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .auth-feature-grid div:hover {
+            border-color: var(--secondary);
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .auth-feature-grid strong {
+            display: block;
+            color: #07111f;
+            margin-bottom: 5px;
+        }
+
+        .auth-feature-grid span {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #dce7f5;
+            padding: 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(11, 59, 189, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            animation: fadeUp 0.6s ease both;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotateX(10deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .login-logo {
+            display: block;
+            margin: 0 auto 25px;
+            width: 140px;
+            background: transparent;
+            filter: none;
+            transform: translateZ(20px);
+        }
+
+        .login-container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #07111f;
+            font-size: 28px;
+            transform: translateZ(20px);
+        }
+
+        .role-tabs {
+            display: flex;
+            background: rgba(47, 128, 255, 0.05);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 25px;
+            transform: translateZ(10px);
+        }
+
+        .role-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .role-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            transform: translateZ(10px);
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #07111f;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11, 59, 189, 0.1);
+            background: #fff;
+        }
+
+        .password-row {
+            position: relative;
+        }
+
+        .password-row input {
+            padding-right: 78px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: rgba(47, 128, 255, 0.1);
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            transition: background 0.3s;
+        }
+
+        .password-toggle:hover {
+            background: rgba(47, 128, 255, 0.2);
+        }
+
+        .field-hint {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), #2563eb);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: all 0.3s ease;
+            transform: translateZ(15px);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px) translateZ(15px);
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: color 0.3s;
+            transform: translateZ(10px);
+        }
+
+        .secondary-btn:hover {
+            color: white;
+        }
+
+        .forgot-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #dce7f5;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateZ(10px);
+        }
+
+        .forgot-panel.open {
+            display: block;
+            animation: fadeUp 0.3s ease both;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            transform: translateZ(10px);
+        }
+
+        @media (max-width: 900px) {
+            .auth-shell {
+                flex-direction: column;
+                gap: 30px;
+                margin-top: 40px;
+            }
+
+            .auth-brand-panel {
+                text-align: center;
+            }
+
+            .auth-feature-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .login-container h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-shell">
+        <section class="auth-brand-panel">
+            <div class="brand-lockup">
+                <span>InternBoot Portal</span>
+            </div>
+            <h1>One secure login for admins and interns</h1>
+            <div class="auth-feature-grid">
+                <div>
+                    <strong>Admin</strong>
+                    <span>Reports and controls</span>
+                </div>
+                <div>
+                    <strong>Students</strong>
+                    <span>Tests and progress</span>
+                </div>
+                <div>
+                    <strong>Smart Routing</strong>
+                    <span>Dashboard opens by role</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-container">
+
+            <img src="assets/internboot-logo-transparent.png" alt="InternBoot logo" class="login-logo">
+            <h1>Login</h1>
+
+            <div class="role-tabs" role="tablist" aria-label="Login role">
+                <button class="role-tab active" id="studentRoleTab" type="button"
+                    onclick="setLoginRole('student')">Student</button>
+                <button class="role-tab" id="adminRoleTab" type="button" onclick="setLoginRole('admin')">Admin</button>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+
+            <div class="input-group" id="passwordGroup" style="display: none;">
+                <label id="passwordLabel">Password</label>
+                <div class="password-row">
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <button class="password-toggle" type="button" onclick="togglePasswordVisibility()">show</button>
+                </div>
+                <p class="field-hint" id="studentPasswordHint">Use the password you created during registration.</p>
+            </div>
+
+
+            <button class="login-btn" id="loginBtn" onclick="login()">
+                Login
+            </button>
+
+            <button class="secondary-btn" type="button" id="forgotPasswordBtn" onclick="toggleForgotPanel()">Forgot
+                Password?</button>
+
+            <div class="forgot-panel" id="forgotPanel">
+                <p class="field-hint">
+                    Enter your registered student email to receive an OTP. Verify the OTP to reset your password.
+                </p>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="resetEmail" placeholder="Enter your student email">
+                </div>
+
+                <button class="login-btn" type="button" onclick="requestPasswordResetOtp()">
+                    Send OTP
+                </button>
+
+                <div class="input-group">
+                    <label>OTP</label>
+                    <input type="text" id="resetOtp" inputmode="numeric" maxlength="6" placeholder="Enter 6 digit OTP">
+                </div>
+
+                <div class="input-group">
+                    <label>New Password</label>
+                    <input type="password" id="resetPassword" placeholder="Enter new password">
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="resetConfirmPassword" placeholder="Confirm new password">
+                </div>
+
+                <button class="login-btn" type="button" onclick="requestPasswordReset()">
+                    Verify OTP & Reset Password
+                </button>
+
+                <p id="forgotMessage"></p>
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+    </main>
+
+    <script>
+        const LOGIN_URL = "../backend/api/login.php";
+        const RESET_OTP_URL = "../backend/api/request-password-reset-otp.php";
+        const RESET_PASSWORD_URL = "../backend/api/reset-password-with-otp.php";
+        let loginRole = "student";
+
+        function setLoginRole(role) {
+            loginRole = role === "admin" ? "admin" : "student";
+            const isAdmin = loginRole === "admin";
+            const passwordGroup = document.getElementById("passwordGroup");
+            const passwordInput = document.getElementById("password");
+            const passwordLabel = document.getElementById("passwordLabel");
+            const studentPasswordHint = document.getElementById("studentPasswordHint");
+            const studentTab = document.getElementById("studentRoleTab");
+            const adminTab = document.getElementById("adminRoleTab");
+            const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
+            const forgotPanel = document.getElementById("forgotPanel");
+            const messageEl = document.getElementById("message");
+
+            if (passwordGroup) {
+                passwordGroup.style.display = "block";
+            }
+
+
+            if (passwordLabel) {
+                passwordLabel.innerText = "Password";
+            }
+
+            if (studentPasswordHint) {
+                studentPasswordHint.style.display = isAdmin ? "none" : "block";
+                studentPasswordHint.innerText = "Use the password you created during registration.";
+            }
+
+            if (passwordInput) {
+                passwordInput.value = "";
+                passwordInput.type = "password";
+            }
+
+
+            if (studentTab && adminTab) {
+                studentTab.classList.toggle("active", !isAdmin);
+                adminTab.classList.toggle("active", isAdmin);
+            }
+            if (forgotPasswordBtn) {
+                forgotPasswordBtn.style.display = isAdmin ? "none" : "block";
+            }
+
+            if (forgotPanel && isAdmin) {
+                forgotPanel.classList.remove("open");
+            }
+
+            if (messageEl) {
+                messageEl.innerText = "";
+            }
+        }
+
+        function toggleForgotPanel() {
+            const panel = document.getElementById("forgotPanel");
+            const resetEmail = document.getElementById("resetEmail");
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("forgotMessage");
+            const loginMessage = document.getElementById("message");
+
+            if (panel) {
+                panel.classList.toggle("open");
+            }
+
+            if (resetEmail && email && !resetEmail.value) {
+                resetEmail.value = email;
+            }
+
+            if (message) {
+                message.innerText = "";
+            }
+
+            if (loginMessage) {
+                loginMessage.innerText = "";
+            }
+        }
+
+        function setForgotMessage(message, isSuccess) {
+            const forgotMessage = document.getElementById("forgotMessage");
+
+            if (!forgotMessage) {
+                return;
+            }
+
+            forgotMessage.style.color = isSuccess ? "#52c41a" : "#ff4d4f";
+            forgotMessage.innerText = message || "";
+        }
+
+        async function requestPasswordResetOtp() {
+            const email = document.getElementById("resetEmail").value.trim();
+            const loginMessage = document.getElementById("message");
+
+            if (loginMessage) {
+                loginMessage.innerText = "";
+            }
+
+            if (!email) {
+                setForgotMessage("Please enter your registered student email.", false);
+                return;
+            }
+
+            await postForgotPasswordPayload(RESET_OTP_URL, { email }, data => {
+                if (data.status) {
+                    document.getElementById("resetOtp").focus();
+                }
+            });
+        }
+
+        async function requestPasswordReset() {
+            const loginMessage = document.getElementById("message");
+            const payload = {
+                email: document.getElementById("resetEmail").value.trim(),
+                otp: document.getElementById("resetOtp").value.trim(),
+                password: document.getElementById("resetPassword").value.trim(),
+                confirm_password: document.getElementById("resetConfirmPassword").value.trim()
+            };
+
+            if (loginMessage) {
+                loginMessage.innerText = "";
+            }
+
+            if (!payload.email || !payload.otp || !payload.password || !payload.confirm_password) {
+                setForgotMessage("Please fill email, OTP, new password and confirm password.", false);
+                return;
+            }
+
+            if (!/^\d{6}$/.test(payload.otp)) {
+                setForgotMessage("Please enter a valid 6 digit OTP.", false);
+                return;
+            }
+
+            if (payload.password !== payload.confirm_password) {
+                setForgotMessage("Password and confirm password do not match.", false);
+                return;
+            }
+
+            await postForgotPasswordPayload(RESET_PASSWORD_URL, payload, data => {
+                if (data.status) {
+                    document.getElementById("password").value = "";
+                    document.getElementById("resetOtp").value = "";
+                    document.getElementById("resetPassword").value = "";
+                    document.getElementById("resetConfirmPassword").value = "";
+                    document.getElementById("password").focus();
+                }
+            });
+        }
+
+        async function postForgotPasswordPayload(url, payload, onDone) {
+            const loginMessage = document.getElementById("message");
+            if (loginMessage) {
+                loginMessage.innerText = "";
+            }
+
+            setForgotMessage("", false);
+
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const rawText = await response.text();
+                let data;
+
+                try {
+                    data = JSON.parse(rawText);
+                } catch (error) {
+                    console.error("Password reset PHP Error:", rawText);
+                    setForgotMessage("The server returned an invalid response.", false);
+                    return;
+                }
+
+                setForgotMessage(data.message || "Request failed.", Boolean(data.status));
+
+                if (typeof onDone === "function") {
+                    onDone(data);
+                }
+            } catch (error) {
+                setForgotMessage("Request failed: " + error.message, false);
+            }
+        }
+
+        async function login() {
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const messageEl = document.getElementById("message");
+            const loginBtn = document.getElementById("loginBtn");
+
+            messageEl.innerText = "";
+            messageEl.style.color = "#ff4d4f";
+
+            if (!email) {
+                messageEl.innerText = "Please enter your email.";
+                return;
+            }
+
+            if (loginRole === "admin" && !password) {
+                messageEl.innerText = "Please enter admin password.";
+                return;
+            }
+
+            if (loginRole === "student" && !password) {
+                messageEl.innerText = "Please enter student password.";
+                return;
+            }
+
+
+            if (window.location.protocol === "file:") {
+                messageEl.innerText = "Do not open this page directly as a file. Start XAMPP and open http://localhost/internboot-test/frontend/login.html.";
+                return;
+            }
+
+            if (window.location.port === "5500") {
+                messageEl.innerText = "This page is served from port 5500 (Live Server). PHP backend requests will not work here. Open http://localhost/internboot-test/frontend/login.html instead.";
+                return;
+            }
+
+            try {
+                const formBody = new URLSearchParams();
+                formBody.append("email", email);
+                formBody.append("password", password);
+                formBody.append("role", loginRole);
+                formBody.append("action", "login");
+
+                loginBtn.disabled = true;
+                loginBtn.innerText = "Logging in...";
+
+                const response = await fetch(LOGIN_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formBody.toString()
+                });
+
+                const rawText = await response.text();
+
+                if (!response.ok) {
+                    console.error("Server raw response:", rawText);
+                    messageEl.innerText = `Server error (${response.status}). Check console for PHP error details.`;
+                    return;
+                }
+
+                let data;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseError) {
+                    console.error("PHP returned non-JSON response:", rawText);
+                    messageEl.innerText = "The server returned an invalid response. Please check the browser console for details.";
+                    return;
+                }
+
+                messageEl.innerText = data.error
+                    ? `${data.message || "Login failed."} (${data.error})`
+                    : (data.message || "Login failed.");
+                messageEl.style.color = data.status ? "#52c41a" : "#ff4d4f";
+
+                if (data.status && data.role === "admin" && data.admin) {
+                    sessionStorage.clear();
+                    sessionStorage.setItem("authToken", data.token);
+                    sessionStorage.setItem("authRole", "admin");
+                    sessionStorage.setItem("adminId", data.admin.id);
+                    sessionStorage.setItem("adminEmail", data.admin.email);
+                    window.location.replace("admindashboard.html");
+                    return;
+                }
+
+                if (data.status && data.role === "student" && data.student) {
+                    sessionStorage.clear();
+                    sessionStorage.setItem("authToken", data.token);
+                    sessionStorage.setItem("authRole", "student");
+                    sessionStorage.setItem("studentId", data.student.id);
+                    sessionStorage.setItem("studentName", data.student.name);
+                    sessionStorage.setItem("studentEmail", email);
+                    sessionStorage.setItem("studentCourse", data.student.course);
+                    window.location.replace("studentdashboard.html?v=37");
+                }
+
+            } catch (error) {
+                messageEl.innerText = `Login request failed: ${error.message}`;
+                console.error(error);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerText = "Login";
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById("password");
+            const button = document.querySelector(".password-toggle");
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+            button.innerText = isPassword ? "Hide" : "Show";
+        }
+
+        setLoginRole("student");
+
+        // 3D Tilt Effect on Mouse Move
+        const loginContainer = document.querySelector('.login-container');
+        document.addEventListener('mousemove', (e) => {
+            const rect = loginContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Only tilt if mouse is near the container to avoid weird jumping
+            if (e.clientX > rect.left - 200 && e.clientX < rect.right + 200 &&
+                e.clientY > rect.top - 200 && e.clientY < rect.bottom + 200) {
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                loginContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            } else {
+                loginContainer.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternBoot Help & Legal</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b3bbd;
+            --secondary: #2f80ff;
+            --primary-glow: rgba(11, 59, 189, 0.25);
+            --text-main: #07111f;
+            --text-muted: #536070;
+            --surface: #ffffff;
+            --border: #dce7f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f7fc;
+            color: var(--text-main);
+        }
+
+        .legal-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px clamp(22px, 5vw, 84px);
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid rgba(11, 59, 189, 0.10);
+            box-shadow: 0 12px 32px rgba(7, 17, 31, 0.05);
+            backdrop-filter: blur(18px);
+        }
+
+        .legal-nav img {
+            width: clamp(140px, 14vw, 200px);
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .legal-nav a:hover img,
+        .legal-nav a:focus-visible img {
+            transform: scale(1.04);
+        }
+
+        .legal-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .legal-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(11, 59, 189, 0.18);
+            background: rgba(47, 128, 255, 0.08);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(11, 59, 189, 0.06);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+        }
+
+        .legal-actions a:hover,
+        .legal-actions a:focus-visible {
+            transform: translateY(-2px);
+            border-color: rgba(47, 128, 255, 0.34);
+            background: rgba(47, 128, 255, 0.13);
+            box-shadow: 0 12px 28px rgba(47, 128, 255, 0.18);
+        }
+
+        .legal-actions a:last-child {
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            box-shadow: 0 10px 24px var(--primary-glow);
+        }
+
+        .legal-actions a:last-child:hover,
+        .legal-actions a:last-child:focus-visible {
+            background: linear-gradient(135deg, #082f99, var(--secondary));
+            color: #ffffff;
+            box-shadow: 0 14px 30px var(--primary-glow);
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: clamp(42px, 7vw, 78px) 24px 70px;
+        }
+
+        .legal-hero {
+            margin-bottom: 34px;
+        }
+
+        .legal-hero span {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(47, 128, 255, 0.1);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .legal-hero h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            line-height: 1.08;
+            margin-bottom: 16px;
+        }
+
+        .legal-hero p {
+            max-width: 680px;
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .legal-content {
+            display: grid;
+            gap: 18px;
+        }
+
+        .legal-section {
+            scroll-margin-top: 120px;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: 0 12px 34px rgba(11, 59, 189, 0.06);
+        }
+
+        .legal-section h2 {
+            margin-bottom: 10px;
+            color: #07111f;
+            font-size: 26px;
+        }
+
+        .legal-section p,
+        .legal-section li {
+            color: var(--text-muted);
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .legal-section ul {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+            padding-left: 20px;
+        }
+
+        .legal-section a {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        @media (max-width: 620px) {
+            .legal-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .legal-actions {
+                width: 100%;
+            }
+
+            .legal-actions a {
+                flex: 1;
+            }
+
+            .legal-section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="legal-nav" aria-label="Legal page navigation">
+        <a href="index.html" aria-label="InternBoot home">
+            <img src="assets/internboot-logo-transparent.png" alt="InternBoot logo">
+        </a>
+        <div class="legal-actions">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="legal-hero">
+            <span>InternBoot Help</span>
+            <h1>Student assessment rules and support.</h1>
+            <p>These notes explain how students should use the assessment portal, how data is handled, and where to find help.</p>
+        </section>
+
+        <div class="legal-content">
+            <section class="legal-section" id="assessment-rules">
+                <h2>Assessment Rules</h2>
+                <p>Students should complete each assessment independently, within the active test window, and submit only their own answers. Results may remain hidden until admin review is complete.</p>
+            </section>
+
+            <section class="legal-section" id="privacy-policy">
+                <h2>Privacy Policy</h2>
+                <p>InternBoot stores student profile, course, test, result, notification, and request data only for assessment and review workflows inside the portal.</p>
+            </section>
+
+            <section class="legal-section" id="student-conduct">
+                <h2>Student Conduct</h2>
+                <p>Students should avoid impersonation, shared answers, unfair test assistance, or any activity that affects the integrity of weekly assessment results.</p>
+            </section>
+
+            <section class="legal-section" id="disclaimer">
+                <h2>Disclaimer</h2>
+                <p>Scores, rankings, and reports are intended for internship assessment review. Final decisions may include admin evaluation, manual marks, attendance, and internal review policies.</p>
+            </section>
+
+            <section class="legal-section" id="faq">
+                <h2>FAQ</h2>
+                <ul>
+                    <li><strong>Where do I start?</strong> Open the Login page and use your student credentials.</li>
+                    <li><strong>Why is my result hidden?</strong> Some results are visible only after admin review.</li>
+                    <li><strong>Need help?</strong> Email <a href="mailto:support@internboot.com">support@internboot.com</a>.</li>
+                </ul>
+            </section>
+
+            <section class="legal-section" id="sitemap">
+                <h2>Sitemap</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#assessment">Assessments</a></li>
+                    <li><a href="index.html#workflow">Workflow</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>
+
+

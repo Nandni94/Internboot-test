@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Student Badges - Admin</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/premium-dashboard.css">
+    <link rel="stylesheet" href="css/level-badges.css?v=3">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(47, 128, 255, 0.16), transparent 32%),
+                linear-gradient(135deg, #f4f7fc, #eef6ff);
+            color: #07111f;
+        }
+
+        .ab-main {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: clamp(22px, 4vw, 48px);
+        }
+
+        .ab-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+            padding: 18px;
+            background: #06163f;
+            color: #ffffff;
+            flex-wrap: wrap;
+        }
+
+        .ab-title span {
+            display: inline-flex;
+            margin-bottom: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .ab-title h1 {
+            color: #ffffff !important;
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.1;
+        }
+
+        .ab-title p {
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 15px;
+        }
+
+        .ab-btn {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #0b3bbd;
+            text-decoration: none;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .ab-search {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .ab-search input {
+            width: min(420px, 100%);
+            min-height: 46px;
+            padding: 0 14px;
+            border: 1px solid #dce7f5;
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 15px;
+        }
+
+        .ab-table-wrap {
+            border: 1px solid #dce7f5;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+            overflow-x: auto;
+        }
+
+        table.ab-table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+        }
+
+        table.ab-table th {
+            background: #0b3bbd;
+            color: #fff;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table.ab-table td {
+            padding: 14px;
+            border-bottom: 1px solid #eef2f8;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        table.ab-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .ab-level-pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: #eef5ff;
+            color: #0b3bbd;
+            font-weight: 900;
+            font-size: 13px;
+        }
+
+        .ab-level-pill.none {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .ab-badge-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .ab-badge-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            background: #e5edf7;
+            color: #94a3b8;
+        }
+
+        .ab-badge-dot.earned {
+            background: linear-gradient(135deg, #08aeea, #43d7ef);
+            color: #ffffff;
+        }
+
+        .ab-view-btn {
+            min-height: 38px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #0b3bbd;
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .ab-view-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .ab-empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: #536070;
+            font-weight: 800;
+        }
+
+        /* Detail modal */
+        .ab-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(7, 17, 31, 0.6);
+        }
+
+        .ab-modal.open {
+            display: flex;
+        }
+
+        .ab-modal-dialog {
+            width: min(960px, 100%);
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .ab-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ab-modal-header h2 {
+            color: #07111f;
+            font-size: 22px;
+        }
+
+        .ab-modal-close {
+            border: 0;
+            background: #eef5ff;
+            color: #0b3bbd;
+            min-height: 38px;
+            padding: 0 14px;
+            border-radius: 8px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .ab-badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .ab-badge-card {
+            border: 1px solid #dce7f5;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(11, 59, 189, 0.08);
+        }
+
+        .ab-badge-preview {
+            position: relative;
+            min-height: 260px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #08aeea, #43d7ef);
+            color: #ffffff;
+            isolation: isolate;
+        }
+
+        .ab-badge-brand-row {
+            position: relative;
+            z-index: 4;
+            height: 90px;
+            padding: 10px 0 0 55px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .ab-badge-logo {
+            width: 90px;
+            height: auto;
+            display: block;
+        }
+
+        .ab-badge-verified {
+            position: relative;
+            z-index: 3;
+            width: 64%;
+            padding: 14px 24px;
+            border-radius: 0 28px 28px 0;
+            background: #082a5e;
+            font-size: 26px;
+            font-weight: 900;
+        }
+
+        .ab-badge-wave {
+            position: absolute;
+            left: -10%;
+            right: -10%;
+            border-radius: 50%;
+            transform: rotate(-4deg);
+        }
+
+        .ab-badge-wave-one {
+            top: 96px;
+            height: 120px;
+            background: rgba(110, 228, 246, 0.92);
+        }
+
+        .ab-badge-wave-two {
+            top: 138px;
+            height: 118px;
+            background: rgba(30, 181, 232, 0.92);
+        }
+
+        .ab-badge-wave-three {
+            top: 178px;
+            height: 130px;
+            background: rgba(166, 237, 249, 0.96);
+        }
+
+        .ab-badge-chip {
+            position: absolute;
+            z-index: 5;
+            right: 18px;
+            bottom: 76px;
+            min-width: 108px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(7, 17, 31, 0.78);
+            color: #fff;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        .ab-badge-footer {
+            position: absolute;
+            z-index: 4;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: grid;
+            gap: 4px;
+            min-height: 72px;
+            padding: 14px 18px;
+            background: #ffffff;
+            color: #07111f;
+        }
+
+        .ab-badge-footer strong {
+            color: #0b3bbd;
+            font-size: 17px;
+        }
+
+        .ab-badge-footer span {
+            color: #536070;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 640px) {
+            .ab-main {
+                padding: 18px 14px;
+            }
+
+            .ab-topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="ab-main">
+        <div class="ab-topbar">
+            <div class="ab-title">
+                <span>Verified Badges</span>
+                <h1>Student Badges</h1>
+                <p>View course-wise Level 1-4 badges earned after completed levels.</p>
+            </div>
+            <a class="ab-btn" href="admindashboard.html">Back to Dashboard</a>
+        </div>
+
+        <div class="ab-search">
+            <input type="text" id="adminBadgeSearch" placeholder="Search by student name, email or course..."
+                oninput="filterAdminBadgeTable()">
+        </div>
+
+        <div class="ab-table-wrap">
+            <table class="ab-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Current Level</th>
+                        <th>Badges (Level 1-4)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminBadgeTableBody">
+                    <tr>
+                        <td colspan="6" class="ab-empty">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="ab-modal" id="adminBadgeModal">
+        <div class="ab-modal-dialog">
+            <div class="ab-modal-header">
+                <h2 id="adminBadgeModalTitle">Student Badges</h2>
+                <button class="ab-modal-close" type="button" onclick="closeAdminBadgeModal()">Close</button>
+            </div>
+            <div class="ab-badge-grid" id="adminBadgeModalGrid"></div>
+        </div>
+    </div>
+
+    <script src="js/admin-badges.js?v=3"></script>
+</body>
+
+</html>

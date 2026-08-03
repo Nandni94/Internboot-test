@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Results</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, white, #f0f4ff);
+            padding: 30px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 25px;
+            background: #06163f;
+            color: #ffffff;
+            padding: 18px;
+        }
+
+        .top-bar h1 {
+            color: #ffffff;
+            font-size: 28px;
+            line-height: 1.15;
+        }
+
+        .back-btn {
+            background: #ffffff;
+            color: #0b3bbd;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .panel {
+            background: rgba(244,245,241,0.95);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 18px 42px rgba(0,0,0,0.16);
+            overflow-x: auto;
+        }
+
+        .panel h2 {
+            color: #06163f;
+            margin-bottom: 18px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #06163f;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+            color: #06163f;
+        }
+
+        .primary-btn {
+            margin-top: 16px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 999px;
+            background: #0b3bbd;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 92px;
+            min-height: 34px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .status-badge.pass {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-badge.fail {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .table-action-btn {
+            margin-top: 0;
+            padding: 9px 16px;
+            white-space: nowrap;
+        }
+
+        .review-status-action {
+            border: none;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+
+        .review-status-action.status-badge.pending {
+            background: #0b3bbd;
+            color: #ffffff;
+        }
+
+        .review-status-action:hover,
+        .review-status-action:focus-visible {
+            box-shadow: 0 0 0 3px rgba(11, 59, 189, 0.16);
+            outline: none;
+        }
+
+        .result-see-more-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .result-visible-info {
+            color: #06163f;
+            font-weight: 700;
+        }
+
+        .result-see-more-row .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 130px;
+            margin-top: 0;
+        }
+
+        .result-see-more-row .primary-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .result-searchbar {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .result-searchbar input {
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #06163f;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .result-searchbar input:focus {
+            border-color: #0b3bbd;
+            box-shadow: 0 0 0 3px rgba(11, 59, 189, 0.14);
+        }
+
+        .status-message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .review-panel {
+            display: none;
+        }
+
+        .review-panel.active {
+            display: block;
+        }
+
+        .review-answer {
+            background: white;
+            border: 1px solid #e5edf7;
+            border-radius: 8px;
+            color: #333;
+            margin: 10px 0;
+            padding: 12px;
+            white-space: pre-wrap;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 14px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .result-searchbar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <h1>Student Results</h1>
+        <a href="admindashboard.html" class="back-btn">â† Back to Dashboard</a>
+    </div>
+
+    <div class="panel" id="resultsPanel">
+        <h2>Student Results</h2>
+
+        <div class="result-searchbar">
+            <input id="resultNameSearchInput" type="search" placeholder="Search by name">
+            <input id="resultCourseSearchInput" type="search" placeholder="Search by course">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Score</th>
+                    <th>Score %</th>
+                    <th>Status</th>
+                    <th>Correct</th>
+                    <th>Correct %</th>
+                    <th>Wrong</th>
+                    <th>Wrong %</th>
+                    <th>Review Status</th>
+                    <th>Open Review</th>
+                    <th>Submitted</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultTableBody"></tbody>
+        </table>
+        <div class="result-see-more-row">
+            <span class="result-visible-info" id="resultVisibleInfo">Showing latest results</span>
+            <button class="primary-btn" id="resultSeeMoreBtn" type="button" onclick="showMoreResults()">See More</button>
+        </div>
+    </div>
+
+    <div class="panel review-panel" id="manualReviewPanel">
+        <h2 id="manualReviewTitle">Manual Evaluation</h2>
+        <div id="manualReviewBody"></div>
+
+        <button class="primary-btn" id="saveManualEvaluationBtn" type="button"
+            onclick="saveManualEvaluation()" disabled>
+            Save & Close Evaluation
+        </button>
+
+        <p class="status-message" id="manualReviewMessage"></p>
+    </div>
+
+    <script src="js/dashboard.js?v=45"></script>
+
+</body>
+</html>
+

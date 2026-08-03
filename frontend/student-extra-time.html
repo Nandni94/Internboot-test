@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Request Extra Time - InternBoot</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/premium-dashboard.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(47, 128, 255, 0.16), transparent 32%),
+                linear-gradient(135deg, #f4f7fc, #eef6ff);
+            color: #07111f;
+        }
+
+        .extra-shell {
+            min-height: 100vh;
+            display: block;
+        }
+
+        .extra-main {
+            min-width: 0;
+            padding: clamp(22px, 4vw, 48px);
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .extra-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .extra-title span {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(47, 128, 255, 0.12);
+            color: #0b3bbd;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .extra-title h1 {
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.05;
+            color: #07111f;
+        }
+
+        .extra-title p {
+            max-width: 620px;
+            margin-top: 12px;
+            color: #536070;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .extra-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .extra-btn {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 18px;
+            border: 1px solid rgba(11, 59, 189, 0.16);
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0b3bbd;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .extra-btn.primary {
+            background: #0b3bbd;
+            color: #ffffff;
+            border-color: #0b3bbd;
+        }
+
+        .extra-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .extra-panel,
+        .extra-note {
+            background: #ffffff;
+            border: 1px solid rgba(7, 17, 31, 0.08);
+            border-radius: 8px;
+            box-shadow: 0 18px 44px rgba(7, 17, 31, 0.08);
+        }
+
+        .extra-panel {
+            padding: clamp(22px, 3vw, 34px);
+        }
+
+        .extra-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #172033;
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid rgba(7, 17, 31, 0.14);
+            border-radius: 8px;
+            background: #f8fbff;
+            color: #07111f;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .form-group input {
+            min-height: 48px;
+            padding: 0 14px;
+        }
+
+        .form-group textarea {
+            min-height: 170px;
+            resize: vertical;
+            padding: 14px;
+            line-height: 1.5;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #0b3bbd;
+            box-shadow: 0 0 0 4px rgba(47, 128, 255, 0.12);
+        }
+
+        .status-message {
+            min-height: 22px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .extra-note {
+            padding: 22px;
+        }
+
+        .extra-note h2 {
+            margin-bottom: 12px;
+            color: #07111f;
+            font-size: 22px;
+        }
+
+        .extra-note ul {
+            display: grid;
+            gap: 12px;
+            padding-left: 18px;
+            color: #536070;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 900px) {
+            .extra-shell {
+                display: block;
+            }
+
+            .extra-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .extra-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .extra-main {
+                padding: 22px 14px 34px;
+            }
+
+            .extra-actions,
+            .extra-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="extra-shell">
+        <main class="extra-main">
+            <div class="extra-topbar">
+                <div class="extra-title">
+                    <span>Student Support</span>
+                    <h1>Request Extra Time</h1>
+                    <p>Send your reason and expected date to the admin team for review.</p>
+                </div>
+                <div class="extra-actions">
+                    <a class="extra-btn" href="studentdashboard.html?v=37">Back to Dashboard</a>
+                    <a class="extra-btn" href="student-result-history.html">Result History</a>
+                </div>
+            </div>
+
+            <div class="extra-layout">
+                <section class="extra-panel" aria-label="Request extra time form">
+                    <form class="extra-form" onsubmit="submitExtensionRequest(); return false;">
+                        <div class="form-group">
+                            <label for="extensionRequestedUntil">Extra Time Needed Until</label>
+                            <input type="date" id="extensionRequestedUntil">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="extensionReason">Reason</label>
+                            <textarea id="extensionReason" placeholder="Write your reason for extra time"></textarea>
+                        </div>
+
+                        <button class="extra-btn primary" type="submit">Submit Extra Time Request</button>
+                        <p class="status-message" id="extensionRequestMessage"></p>
+                    </form>
+                </section>
+
+                <aside class="extra-note" aria-label="Before submitting">
+                    <h2>Before You Submit</h2>
+                    <ul>
+                        <li>Write a clear reason so admin can review quickly.</li>
+                        <li>Select a date only when you know how much time you need.</li>
+                        <li>If one request is already pending, wait for admin response.</li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/student.js?v=77"></script>
+</body>
+
+</html>

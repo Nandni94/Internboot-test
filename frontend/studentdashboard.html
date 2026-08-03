@@ -1,0 +1,3255 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Student Dashboard</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <script>
+        function scrollStudentDashboardHome(event) {
+            if (event && typeof event.preventDefault === "function") {
+                event.preventDefault();
+            }
+
+            var dashboardHome = document.getElementById("dashboardHome");
+
+            if (!dashboardHome) {
+                return false;
+            }
+
+            if (dashboardHome.scrollHeight > dashboardHome.clientHeight + 1 && typeof dashboardHome.scrollTo === "function") {
+                dashboardHome.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                dashboardHome.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            if (window.history && typeof window.history.pushState === "function") {
+                window.history.pushState(null, "", "#dashboardHome");
+            }
+
+            Array.prototype.forEach.call(document.querySelectorAll(".student-side-nav a, .student-side-nav button"), function (nav) {
+                nav.classList.remove("active");
+            });
+
+            var homeNav = document.querySelector('.student-side-nav a[href="#dashboardHome"]');
+            var mobileToggle = document.querySelector(".mobile-sidebar-toggle");
+
+            if (homeNav) {
+                homeNav.classList.add("active");
+            }
+
+            document.body.classList.remove("mobile-sidebar-open");
+
+            if (mobileToggle) {
+                mobileToggle.setAttribute("aria-expanded", "false");
+            }
+
+            return false;
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/premium-dashboard.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            min-width: 0;
+        }
+
+        .navbar {
+            width: 100%;
+            background: white;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 24px;
+            line-height: 1.25;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #007bff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .notification-icon-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: white;
+            color: #007bff;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .student-side-nav button {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #eaf3ff !important;
+            border: 0 !important;
+        }
+
+        .student-side-nav a.active,
+        .student-side-nav button.active {
+            background: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+        }
+
+        .student-side-nav button:not(.active):hover {
+            background: rgba(255, 255, 255, 0.28) !important;
+            color: #ffffff !important;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: #f59e0b;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            padding: 0 6px;
+        }
+
+        .notification-popover {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 58px;
+            width: min(420px, calc(100vw - 24px));
+            max-height: 70vh;
+            overflow-y: auto;
+            background: #f8fbff;
+            color: #1f2d3d;
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+            padding: 16px;
+            z-index: 20;
+        }
+
+        .notification-popover.open {
+            display: block;
+        }
+
+        .notification-popover-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .notification-popover-header h2 {
+            color: #007bff;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            animation: fadeUp 0.45s ease both;
+        }
+
+        .welcome-box h1 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            animation: fadeUp 0.45s ease both;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover,
+        .test-card:hover,
+        .question-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: white;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .test-section {
+            margin-top: 40px;
+            color: #333;
+        }
+
+        .test-section h2 {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        #testSection h2 {
+            color: #000 !important;
+        }
+
+        .test-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeUp 0.5s ease both;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .test-card h3 {
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .test-card button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .test-card button:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 86, 179, 0.25);
+        }
+
+        .test-card button:active,
+        .submit-test-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .test-panel {
+            display: none;
+            margin-top: 24px;
+        }
+
+        .test-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .test-toolbar h3 {
+            color: #333;
+        }
+
+        .timer-badge {
+            min-width: 124px;
+            text-align: center;
+            background: #111827;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .timer-badge.warning {
+            background: #b91c1c;
+        }
+
+        .instruction-panel,
+        .review-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .instruction-panel h4,
+        .review-summary h4 {
+            color: #007bff;
+            margin-bottom: 12px;
+        }
+
+        .instruction-panel ul {
+            color: #444;
+            line-height: 1.6;
+            padding-left: 20px;
+            margin-bottom: 14px;
+        }
+
+        .instruction-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .instruction-actions label {
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .start-now-btn,
+        .review-btn,
+        .save-next-btn {
+            padding: 10px 18px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .start-now-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .review-btn {
+            background: #f59e0b;
+            margin-top: 12px;
+        }
+
+        .question-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .question-actions .review-btn {
+            margin-top: 0;
+        }
+
+        .save-next-btn {
+            background: #198754;
+        }
+
+        .question-status-row,
+        .review-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .jump-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .jump-control label {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .jump-control select {
+            min-width: 180px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            color: #111827;
+        }
+
+        .jump-btn {
+            padding: 10px 16px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #374151;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .status-pill.answered {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .status-pill.review {
+            background: #fef3c7;
+            border-color: #facc15;
+            color: #92400e;
+        }
+
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(17, 24, 39, 0.62);
+        }
+
+        .preview-dialog {
+            width: min(900px, 100%);
+            max-height: 90vh;
+            overflow: hidden;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header,
+        .preview-footer {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .preview-footer {
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 0;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .preview-header h3 {
+            color: #111827;
+            font-size: 20px;
+        }
+
+        .preview-body {
+            overflow: auto;
+            padding: 18px 20px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .preview-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 14px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .preview-item h4 {
+            color: #007bff;
+            line-height: 1.35;
+        }
+
+        .preview-answer {
+            color: #333;
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-answer.empty {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .preview-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .preview-btn.primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .preview-btn.secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .preview-btn.warning {
+            background: #16a34a;
+            color: white;
+        }
+
+        .question-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .question-category {
+            display: grid;
+            gap: 14px;
+        }
+
+        .question-category h4 {
+            color: #007bff;
+            font-size: 18px;
+            margin-top: 8px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e6f0ff;
+        }
+
+        .question-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeUp 0.35s ease both;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #666;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .question-title {
+            color: #222;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            color: #333;
+        }
+
+        .answer-input {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        .message {
+            color: #666;
+            background: white;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .notification-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .notification-item {
+            background: white;
+            border: 1px solid #dfe7f3;
+            border-left: 4px solid #007bff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .notification-item.unread {
+            border-left-color: #ff9800;
+            background: #fffaf1;
+        }
+
+        .notification-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .notification-item h3 {
+            color: #1f2d3d;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .notification-item p {
+            color: #444;
+            line-height: 1.45;
+        }
+
+        .notification-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .notification-actions button,
+        .notification-actions a {
+            border: none;
+            background: #007bff;
+            color: white;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 11px 12px;
+            width: 100%;
+        }
+
+        .form-group textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        .status-message {
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .result-status {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 90px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .result-status.pass {
+            color: #0f5132;
+            background: #d1e7dd;
+        }
+
+        .result-status.fail {
+            color: #842029;
+            background: #f8d7da;
+        }
+
+        .result-status.pending {
+            color: #664d03;
+            background: #fff3cd;
+        }
+
+        .submit-test-btn {
+            display: none;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            margin-left: 20px;
+            padding: 12px 26px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .submit-test-btn:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 86, 179, 0.25);
+        }
+
+        .extension-section {
+            background: white;
+            padding: 30px 40px !important;
+            border-radius: 12px;
+        }
+
+        .submit-test-btn.extension-submit-btn {
+            display: inline-block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                gap: 10px;
+                text-align: left;
+                align-items: flex-start;
+                padding: 14px 16px;
+            }
+
+            .nav-brand {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .nav-actions {
+                flex: 0 0 auto;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 8px;
+            }
+
+            .navbar h2 {
+                font-size: 20px;
+            }
+
+            .dashboard-container {
+                margin: 18px auto;
+                padding: 14px;
+            }
+
+            .welcome-box,
+            .card,
+            .test-card,
+            .question-card {
+                padding: 18px;
+                border-radius: 10px;
+            }
+
+            .welcome-box h1 {
+                font-size: 24px;
+            }
+
+            .student-info,
+            .test-cards,
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .test-section {
+                margin-top: 26px;
+            }
+
+            .test-toolbar,
+            .question-meta {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .test-card button,
+            .submit-test-btn,
+            .logout-btn,
+            .notification-icon-btn,
+            .preview-btn,
+            .jump-btn,
+            .jump-control select {
+                min-height: 44px;
+            }
+
+            .logout-btn {
+                width: auto;
+                margin-left: auto;
+            }
+
+            .preview-header,
+            .preview-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .option {
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .dashboard-container {
+                padding: 10px;
+            }
+
+            .welcome-box h1 {
+                font-size: 21px;
+            }
+
+            .test-section h2,
+            .test-toolbar h3 {
+                font-size: 20px;
+                color: #000;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/ui-polish.css?v=52">
+    <style>
+        .navbar .nav-brand {
+            grid-column: 1;
+            justify-self: start;
+            margin-left: -12px !important;
+        }
+
+        body:has(.student-sidebar) .navbar .nav-brand img {
+            width: min(170px, 42vw) !important;
+            max-height: 34px !important;
+            object-fit: contain !important;
+            object-position: left center !important;
+        }
+
+        .navbar .nav-actions {
+            grid-column: 3;
+            justify-self: end;
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                align-items: center !important;
+            }
+
+            .navbar .nav-brand {
+                grid-column: 1 !important;
+                justify-content: flex-start !important;
+                justify-self: start !important;
+                width: 100% !important;
+                margin-left: -6px !important;
+                text-align: left !important;
+                overflow: hidden !important;
+            }
+
+            .navbar .nav-brand img {
+                display: block !important;
+                width: min(170px, 46vw) !important;
+                max-height: 34px !important;
+                object-fit: contain !important;
+                object-position: left center !important;
+            }
+
+            .navbar .nav-brand h2,
+            .navbar .nav-brand::before {
+                display: none !important;
+            }
+
+            .navbar .nav-actions {
+                grid-column: 2 !important;
+                justify-self: end !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 8px !important;
+                flex-wrap: nowrap !important;
+            }
+
+            .navbar .logout-btn {
+                margin-left: 0 !important;
+                white-space: nowrap !important;
+                padding: 10px 12px !important;
+            }
+
+            .navbar .notification-icon-btn {
+                flex: 0 0 44px !important;
+            }
+
+        }
+    </style>
+</head>
+<style>
+    @media (max-width: 980px) {
+        .sidebar-collapse-toggle {
+            display: none !important;
+        }
+    }
+
+    /* ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ 1. Desktop: sticky sidebar, only content scrolls ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ */
+        @media (min-width: 981px) {
+            body:has(.student-sidebar) .navbar {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            body:has(.student-sidebar) {
+            display: grid !important;
+            grid-template-columns: var(--sidebar-expanded-width, 260px) minmax(0, 1fr) !important;
+            grid-template-rows: auto 1fr !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+        }
+
+        body.sidebar-collapsed:has(.student-sidebar) {
+            grid-template-columns: var(--sidebar-collapsed-width, 92px) minmax(0, 1fr) !important;
+        }
+
+        /* Sidebar: full height, never scrolls */
+        body:has(.student-sidebar) .student-sidebar {
+            grid-column: 1 !important;
+            grid-row: 1 / span 2 !important;
+            position: sticky !important;
+            top: 0 !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+        }
+
+        /* Navbar: sticks to top of content column */
+        body:has(.student-sidebar) .navbar {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 100 !important;
+            width: 100% !important;
+        }
+
+        /* Content: the only thing that scrolls */
+        body:has(.student-sidebar) .dashboard-container {
+            grid-column: 2 !important;
+            grid-row: 2 !important;
+            height: calc(100vh - 48px) !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+    }
+</style>
+
+<body>
+    <aside class="student-sidebar">
+        <button class="mobile-sidebar-close" type="button" aria-label="Close menu"
+            onclick="closeMobileSidebar()">&times;</button>
+        <nav class="student-side-nav" aria-label="Student navigation">
+            <a class="active" href="#dashboardHome" title="Home" onclick="return scrollStudentDashboardHome(event)">
+                <span class="side-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path
+                            d="M4 10.5 12 4l8 6.5v8.25A1.25 1.25 0 0 1 18.75 20h-4.5v-5.5h-4.5V20h-4.5A1.25 1.25 0 0 1 4 18.75Z" />
+                    </svg>
+                </span>
+                <span>Home</span>
+            </a>
+            <a href="#testSection" title="Tests">
+                <span class="side-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M5 5h5v5H5Zm9 0h5v5h-5ZM5 14h5v5H5Zm9 0h5v5h-5Z" />
+                    </svg>
+                </span>
+                <span>Tests</span>
+            </a>
+            <a href="student-extra-time.html" title="Extra Time">
+                <span class="side-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path
+                            d="M12 4a8 8 0 1 0 8 8h-2.25A5.75 5.75 0 1 1 12 6.25Zm1.15 3.75h-2.3v5.4l4.45 2.65 1.15-1.9-3.3-1.95Z" />
+                    </svg>
+                </span>
+                <span>Extra Time</span>
+            </a>
+            <a href="student-badges.html" title="Badges">
+                <span class="side-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path
+                            d="M12 2.5 14.6 8l6 .86-4.35 4.23 1.03 5.96L12 16.25l-5.28 2.8 1.03-5.96L3.4 8.86 9.4 8Zm0 4.2-1.16 2.5-2.72.39 1.97 1.92-.47 2.7L12 12.94l2.38 1.27-.47-2.7 1.97-1.92-2.72-.39Z" />
+                    </svg>
+                </span>
+                <span>Badges</span>
+            </a>
+            <a href="student-result-history.html" title="Results">
+                <span class="side-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M5 19h14v-2H5Zm1.5-4h3V8h-3Zm4 0h3V5h-3Zm4 0h3v-5h-3Z" />
+                    </svg>
+                </span>
+                <span>Results</span>
+            </a>
+        </nav>
+        <button class="sidebar-collapse-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true"
+            onclick="toggleDesktopSidebar()">
+            <span class="collapse-icon" aria-hidden="true"></span>
+            <span class="collapse-label">Hide</span>
+        </button>
+    </aside>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="nav-brand">
+            <img src="assets/internboot-logo.png" alt="InternBoot logo">
+            <h2>InternBoot Student Dashboard</h2>
+        </div>
+        <!-- ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ logout onclick add kiya -->
+        <div class="nav-actions">
+            <button class="mobile-sidebar-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                onclick="openMobileSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <button class="notification-icon-btn" type="button" onclick="toggleNotificationPanel()"
+                aria-label="Notifications" tabindex="0">
+                &#128276;
+                <span class="notification-count" id="notificationUnreadBadge">0</span>
+            </button>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <div class="notification-popover" id="notificationPanel">
+                <div class="notification-popover-header">
+                    <h2>Notifications</h2>
+                    <span id="notificationUnreadText">0 unread</span>
+                </div>
+                <div class="notification-list" id="studentNotificationList">
+                    <div class="message">Loading notifications...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboardHome">
+
+        <!-- Welcome -->
+        <div class="welcome-box dashboard-hero">
+            <div>
+                <span class="dashboard-kicker">Student Assessment Console</span>
+                <h1 id="studentName">Welcome Student</h1>
+            </div>
+        </div>
+
+        <div class="student-guide-section">
+            <div class="student-guide-card">
+                <span>01</span>
+                <strong>Read Instructions</strong>
+                <p>Start Now appears only after you accept the test instructions.</p>
+            </div>
+            <div class="student-guide-card">
+                <span>02</span>
+                <strong>Attempt Weekly Test</strong>
+                <p>Answer MCQ, fill blanks, descriptive and coding questions in one flow.</p>
+            </div>
+            <div class="student-guide-card">
+                <span>03</span>
+                <strong>Review & Submit</strong>
+                <p>Check every answer in preview before final submission.</p>
+            </div>
+            <div class="student-guide-card">
+                <span>04</span>
+                <strong>Wait For Result</strong>
+                <p>Progress, score and pass/fail show only after admin review.</p>
+            </div>
+        </div>
+
+        <div class="student-learning-hub" aria-label="Student learning overview">
+            <div class="learning-main-panel">
+                <span class="dashboard-kicker">Weekly Readiness</span>
+                <h2>Prepare, attempt, review, and track your assessment journey.</h2>
+                <p>Keep your weekly test flow simple: check your course, read the instructions, preview every answer
+                    before final submit, then wait for evaluated results.</p>
+                <div class="learning-actions">
+                    <button type="button"
+                        onclick="document.getElementById('testSection')?.scrollIntoView({ behavior: 'smooth' });">Go To
+                        Test</button>
+                    <button type="button" onclick="window.location.href='student-result-history.html';">View
+                        Result</button>
+                </div>
+            </div>
+
+            <div class="student-checklist-panel">
+                <h3>Before You Start</h3>
+                <ul>
+                    <li><span></span>Confirm your course and weekly eligibility.</li>
+                    <li><span></span>Keep 60 minutes free before starting.</li>
+                    <li><span></span>Use preview to verify answers before final submit.</li>
+                    <li><span></span>Result appears only after admin evaluation.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="student-resource-grid">
+            <button class="student-resource-card" type="button"
+                onclick="document.getElementById('testSection')?.scrollIntoView({ behavior: 'smooth' });">
+                <span>Assessment</span>
+                <strong>Start Weekly Test</strong>
+                <p>Open instructions, accept terms, and begin your timed assessment.</p>
+            </button>
+            <button class="student-resource-card" type="button"
+                onclick="window.location.href='student-extra-time.html';">
+                <span>Support</span>
+                <strong>Request Extra Time</strong>
+                <p>Submit a clear reason and expected date when you need more time.</p>
+            </button>
+            <button class="student-resource-card" type="button"
+                onclick="window.location.href='student-result-history.html';">
+                <span>Performance</span>
+                <strong>Open Result History</strong>
+                <p>View previous weekly submissions, review status, score and accuracy on a separate page.</p>
+            </button>
+            <button class="student-resource-card" type="button" onclick="window.location.href='student-badges.html';">
+                <span>Badges</span>
+                <strong>Open Verified Badges</strong>
+                <p>View earned weekly level badges and share your verified progress.</p>
+            </button>
+        </div>
+
+        <!-- Student Info -->
+        <div class="student-info" id="studentStats">
+
+            <div class="card">
+                <h3>Email</h3>
+                <p id="studentEmail">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Course</h3>
+                <p id="studentCourse">Loading...</p>
+            </div>
+
+            <div class="card progress-card">
+                <h3>Progress</h3>
+                <!-- ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ id="studentProgress" add kiya -->
+                <div class="progress-pie" id="studentProgressPie" style="--progress: 0">
+                    <span id="studentProgressValue">0%</span>
+                </div>
+                <p id="studentProgress">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Attempted</h3>
+                <p id="studentAttempted">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Score</h3>
+                <p id="studentScore"></p>
+            </div>
+
+            <div class="card result-card">
+                <h3>Result</h3>
+                <p><span class="result-status" id="studentResultStatus"></span></p>
+            </div>
+
+            <div class="card">
+                <h3>Correct</h3>
+                <p id="studentCorrect"></p>
+            </div>
+
+            <div class="card">
+                <h3>Wrong</h3>
+                <p id="studentWrong"></p>
+            </div>
+
+        </div>
+
+        <!-- Test Section -->
+        <div class="test-section" id="testSection">
+
+            <h2>Available Tests</h2>
+            <p class="section-subtitle">Your weekly assessment is timed. Read the instructions carefully before
+                starting.</p>
+
+            <div class="test-cards">
+
+                <div class="test-card">
+                    <h3>Weekly Course Assessment</h3>
+                    <p>MCQ, fill blanks, descriptive and coding questions with final answer review before submit.</p>
+                    <div class="test-highlights">
+                        <span>60 minutes</span>
+                        <span>One weekly submit</span>
+                        <span>Reviewed result</span>
+                    </div>
+                    <button id="startTestBtn" onclick="startTest()">Start Test</button>
+                    <p class="status-message" id="testLockMessage"></p>
+                </div>
+
+            </div>
+
+            <div class="test-panel" id="testPanel">
+                <div class="test-toolbar">
+                    <h3 id="testTitle">Test Questions</h3>
+                    <div class="question-status-row">
+                        <p id="questionCount"></p>
+                        <span class="timer-badge" id="testTimer">60:00</span>
+                    </div>
+                </div>
+
+                <div id="testInstructions"></div>
+                <div id="reviewSummary"></div>
+                <div class="question-list" id="questionList"></div>
+                <button class="submit-test-btn" id="submitTestBtn" onclick="submitTest()">Submit</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="preview-modal" id="submitPreviewModal" role="dialog" aria-modal="true"
+        aria-labelledby="submitPreviewTitle">
+        <div class="preview-dialog">
+            <div class="preview-header">
+                <h3 id="submitPreviewTitle">Review Your Answers</h3>
+                <button class="preview-btn secondary" type="button" onclick="closeSubmitPreview()">Close</button>
+            </div>
+            <div class="preview-body" id="submitPreviewBody"></div>
+            <div class="preview-footer">
+                <button class="preview-btn secondary" type="button" onclick="closeSubmitPreview()">Back to Test</button>
+                <button class="preview-btn warning" type="button" onclick="confirmPreviewSubmit()">Final Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS File -->
+    <script src="js/student.js?v=80"></script>
+    <style>
+        body .student-side-nav button.student-nav-button:not(.active),
+        body .student-side-nav button.student-nav-button:not(.active):not(.logout-btn):not(.notification-icon-btn):not(.extension-icon-btn) {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #ffffff !important;
+            border: 0 !important;
+            transform: none !important;
+        }
+
+        body .student-side-nav button.student-nav-button.active {
+            background: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+
+        body .student-side-nav button.student-nav-button[data-focus-bell="true"],
+        body .student-side-nav button.student-nav-button[data-focus-bell="true"]:focus,
+        body .student-side-nav button.student-nav-button[data-focus-bell="true"]:active {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #ffffff !important;
+            transform: none !important;
+        }
+
+        body .student-side-nav button.student-nav-button:not(.active):hover {
+            background: rgba(255, 255, 255, 0.28) !important;
+            color: #ffffff !important;
+            transform: translateX(6px) !important;
+        }
+
+        body .student-sidebar,
+        body .student-side-nav a,
+        body .student-side-nav button,
+        body .student-side-nav a span,
+        body .student-side-nav button span,
+        body .student-side-nav .side-icon {
+            color: #ffffff !important;
+        }
+
+        .notification-icon-btn.bell-focus-ring {
+            outline: 3px solid rgba(245, 158, 11, 0.45);
+            outline-offset: 3px;
+            box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.18) !important;
+        }
+
+        body .extension-section {
+            margin-bottom: 30px !important;
+        }
+
+        body .student-guide-section {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 0 0 30px;
+        }
+
+        body .student-guide-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            padding: 20px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        body .student-guide-card::after {
+            content: "";
+            position: absolute;
+            inset: auto -34px -40px auto;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: rgba(0, 123, 255, 0.1);
+            pointer-events: none;
+        }
+
+        body .student-guide-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0, 123, 255, 0.35);
+            box-shadow: 0 24px 56px rgba(15, 23, 42, 0.14);
+        }
+
+        body .student-guide-card span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 28px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            background: #007bff;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        body .student-guide-card strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #071133;
+            font-size: 18px;
+            line-height: 1.25;
+        }
+
+        body .student-guide-card p {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        body .section-subtitle {
+            max-width: 760px;
+            margin: -10px 0 18px;
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        body .test-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 4px;
+        }
+
+        body .test-highlights span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: #eef5ff;
+            color: #0f4f9c;
+            border: 1px solid rgba(0, 123, 255, 0.18);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        body .student-learning-hub {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+            gap: 18px;
+            margin: 0 0 22px;
+        }
+
+        body .learning-main-panel,
+        body .student-checklist-panel,
+        body .student-resource-card {
+            border-radius: 8px;
+            border: 1px solid rgba(37, 99, 235, 0.13);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1);
+        }
+
+        body .learning-main-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 28px;
+        }
+
+        body .learning-main-panel::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            top: -80px;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        body .learning-main-panel h2 {
+            position: relative;
+            max-width: 720px;
+            margin: 8px 0 12px;
+            color: #071133;
+            font-size: clamp(26px, 3vw, 40px);
+            line-height: 1.08;
+        }
+
+        body .learning-main-panel p {
+            position: relative;
+            max-width: 680px;
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        body .learning-actions {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        body .learning-actions button {
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #007bff;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        body .learning-actions button:nth-child(2) {
+            color: #0f4f9c;
+            background: #eef5ff;
+            border: 1px solid rgba(0, 123, 255, 0.18);
+        }
+
+        body .learning-actions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(0, 123, 255, 0.22);
+        }
+
+        body .student-checklist-panel {
+            padding: 24px;
+        }
+
+        body .student-checklist-panel h3 {
+            margin-bottom: 14px;
+            color: #071133;
+            font-size: 22px;
+        }
+
+        body .student-checklist-panel ul {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        body .student-checklist-panel li {
+            display: grid;
+            grid-template-columns: 22px minmax(0, 1fr);
+            gap: 10px;
+            align-items: start;
+            color: #374151;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        body .student-checklist-panel li span {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #e7f1ff;
+            border: 6px solid #007bff;
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        }
+
+        body .student-resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: 0 0 30px;
+        }
+
+        body button.student-resource-card:not(.logout-btn):not(.notification-icon-btn):not(.extension-icon-btn),
+        body button.student-resource-card,
+        body .student-resource-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 168px;
+            padding: 22px;
+            text-align: left;
+            cursor: pointer;
+            color: #007bff !important;
+            background: #ffffff !important;
+            background-image: none !important;
+            border: 1px solid rgba(0, 123, 255, 0.18) !important;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1) !important;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        body button.student-resource-card::after,
+        body .student-resource-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #007bff, #38bdf8);
+        }
+
+        body .student-resource-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(0, 123, 255, 0.09), transparent);
+            transform: translateX(-110%);
+            transition: transform 0.65s ease;
+        }
+
+        body .student-resource-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 123, 255, 0.34);
+            box-shadow: 0 26px 58px rgba(15, 23, 42, 0.15);
+        }
+
+        body .student-resource-card:hover::before {
+            transform: translateX(110%);
+        }
+
+        body button.student-resource-card span,
+        body .student-resource-card span {
+            position: relative;
+            display: inline-flex;
+            margin-bottom: 14px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            color: #007bff !important;
+            background: #f1f7ff !important;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        body button.student-resource-card strong,
+        body .student-resource-card strong {
+            position: relative;
+            display: block;
+            margin-bottom: 8px;
+            color: #0056d6 !important;
+            font-size: 19px;
+            line-height: 1.2;
+        }
+
+        body button.student-resource-card p,
+        body .student-resource-card p {
+            position: relative;
+            color: #0f4f9c !important;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        body .test-history-section {
+            margin: 30px 0;
+            padding: 24px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(37, 99, 235, 0.13);
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1);
+        }
+
+        body .history-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        body .history-heading h2 {
+            color: #071133;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        body #testHistoryCount {
+            display: inline-flex;
+            align-items: center;
+            min-height: 32px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            color: #0b3bbd;
+            background: #eef5ff;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        body .test-history-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        body .history-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(100px, 0.65fr)) auto;
+            gap: 12px;
+            align-items: center;
+            padding: 14px;
+            border-radius: 8px;
+            background: #f8fbff;
+            border: 1px solid #e1edff;
+        }
+
+        body .history-main strong,
+        body .history-stat strong {
+            display: block;
+            color: #071133;
+            font-size: 14px;
+            line-height: 1.25;
+        }
+
+        body .history-main span,
+        body .history-stat span {
+            display: block;
+            margin-top: 4px;
+            color: #526070;
+            font-size: 12px;
+        }
+
+        body .history-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 30px;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 900;
+            color: #92400e;
+            background: #fff7ed;
+        }
+
+        body .history-status.reviewed {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        body .history-empty {
+            padding: 18px;
+            border-radius: 8px;
+            background: #f8fbff;
+            color: #526070;
+            text-align: center;
+            border: 1px dashed #cbdaf0;
+            font-weight: 700;
+        }
+
+        @media(max-width: 980px) {
+            body .student-guide-section {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            body .student-learning-hub,
+            body .student-resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body .history-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 560px) {
+            body .student-guide-section {
+                grid-template-columns: 1fr;
+            }
+
+            body .learning-main-panel,
+            body .student-checklist-panel,
+            body .student-resource-card {
+                padding: 20px;
+            }
+
+            body .learning-actions button {
+                width: 100%;
+            }
+
+            body .test-history-section {
+                padding: 18px;
+            }
+
+            body .history-heading {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            body .history-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        body:has(.student-sidebar) {
+            position: relative;
+            overflow-x: hidden;
+            background:
+                linear-gradient(135deg, #06163f 0%, #092761 48%, #0b4fb3 100%) !important;
+        }
+
+        body:has(.student-sidebar)::before {
+            content: "" !important;
+            display: block !important;
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(115deg, transparent 0 35%, rgba(94, 230, 200, 0.26) 39%, transparent 45% 100%),
+                linear-gradient(65deg, transparent 0 52%, rgba(47, 128, 255, 0.26) 58%, transparent 65% 100%),
+                radial-gradient(circle, rgba(255, 255, 255, 0.18) 0 1px, transparent 2px),
+                linear-gradient(rgba(255, 255, 255, 0.105) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(94, 230, 200, 0.12) 1px, transparent 1px);
+            background-size: 620px 100%, 760px 100%, 34px 34px, 56px 56px, 56px 56px;
+            background-position: -620px 0, 100vw 0, 0 0, 0 0, 0 0;
+            opacity: 1;
+            animation: dashboardBlueprintDrift 16s linear infinite;
+        }
+
+        body:has(.student-sidebar)::after {
+            content: "" !important;
+            display: block !important;
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 20px),
+                repeating-linear-gradient(25deg, transparent 0 42px, rgba(94, 230, 200, 0.10) 42px 43px, transparent 43px 86px),
+                linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), rgba(94, 230, 200, 0.24), transparent);
+            background-size: 240px 240px, 360px 360px, 640px 100%;
+            background-position: 0 0, 0 0, -640px 0;
+            opacity: 0.74;
+            animation: dashboardLightSweep 8.5s ease-in-out infinite;
+        }
+
+        body:has(.student-sidebar) .navbar,
+        body:has(.student-sidebar) .dashboard-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        body:has(.student-sidebar) .student-sidebar {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 70 !important;
+        }
+
+        body:has(.student-sidebar) .dashboard-container {
+            z-index: 1;
+        }
+
+        body:has(.student-sidebar) .welcome-box,
+        body:has(.student-sidebar) .card,
+        body:has(.student-sidebar) .test-card,
+        body:has(.student-sidebar) .extension-section,
+        body:has(.student-sidebar) .test-section,
+        body:has(.student-sidebar) .test-panel {
+            animation: none !important;
+        }
+
+        @keyframes dashboardBlueprintDrift {
+            from {
+                background-position: -620px 0, 100vw 0, 0 0, 0 0, 0 0;
+            }
+
+            to {
+                background-position: 100vw 0, -760px 0, 34px 34px, 56px 56px, 56px 56px;
+            }
+        }
+
+        @keyframes dashboardLightSweep {
+
+            0%,
+            24% {
+                background-position: 0 0, 0 0, -640px 0;
+            }
+
+            70%,
+            100% {
+                background-position: 240px 240px, -120px 120px, 100vw 0;
+            }
+        }
+
+        body .dashboard-hero h1 {
+            width: fit-content;
+            max-width: 100%;
+            color: transparent !important;
+            background: linear-gradient(90deg, #05052d, #0b3bbd, #2f80ff, #14b8a6, #05052d);
+            background-size: 260% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 0 18px 42px rgba(47, 128, 255, 0.18);
+            animation: welcomeTextSweep 4.8s ease-in-out infinite, welcomeTextRise 0.8s ease both;
+        }
+
+        body .dashboard-hero .dashboard-kicker {
+            position: relative;
+            overflow: hidden;
+            animation: welcomeKickerPulse 2.8s ease-in-out infinite;
+        }
+
+        body .dashboard-hero .dashboard-kicker::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+            transform: translateX(-130%);
+            animation: welcomeKickerShine 3.4s ease-in-out infinite;
+        }
+
+        body .dashboard-hero p {
+            animation: welcomeTextRise 0.8s ease 0.12s both;
+        }
+
+        body .dashboard-hero {
+            isolation: isolate;
+        }
+
+        body .dashboard-hero::before {
+            animation: heroAuraMove 7s ease-in-out infinite alternate !important;
+        }
+
+        @keyframes welcomeTextSweep {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes welcomeTextRise {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+                filter: blur(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes welcomeKickerPulse {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                box-shadow: 0 10px 24px rgba(47, 128, 255, 0.08);
+            }
+
+            50% {
+                transform: translateY(-2px);
+                box-shadow: 0 16px 34px rgba(47, 128, 255, 0.18);
+            }
+        }
+
+        @keyframes welcomeKickerShine {
+
+            0%,
+            40% {
+                transform: translateX(-130%);
+            }
+
+            72%,
+            100% {
+                transform: translateX(130%);
+            }
+        }
+
+        @keyframes heroAuraMove {
+            from {
+                transform: translate3d(-12px, 8px, 0) scale(1);
+            }
+
+            to {
+                transform: translate3d(18px, -10px, 0) scale(1.06);
+            }
+        }
+
+        body .student-info {
+            align-items: start !important;
+        }
+
+        body .student-info .card {
+            min-height: auto !important;
+            align-self: start !important;
+        }
+
+        body .student-info .progress-card {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-rows: auto auto;
+            align-items: center;
+            column-gap: 18px;
+            row-gap: 4px;
+            min-height: 124px !important;
+            grid-column: 4;
+            grid-row: 1;
+        }
+
+        body .student-info .progress-card h3 {
+            grid-column: 1;
+            grid-row: 1;
+            margin-bottom: 0 !important;
+        }
+
+        body .student-info .progress-card .progress-pie {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            width: 92px !important;
+            margin: 0 !important;
+        }
+
+        body .student-info .progress-card #studentProgress {
+            grid-column: 1;
+            grid-row: 2;
+            margin: 0 !important;
+        }
+
+        body .student-info .result-card {
+            min-height: 92px !important;
+            padding-top: 18px !important;
+            padding-bottom: 18px !important;
+        }
+
+        body .student-info .result-card h3 {
+            margin-bottom: 10px !important;
+        }
+
+        body .student-info .result-card p {
+            margin-bottom: 0 !important;
+        }
+
+        body .student-info .card h3,
+        body .student-info .card p,
+        body .student-info #studentCourse {
+            color: #000000 !important;
+        }
+
+        body .student-info .card {
+            cursor: pointer;
+            transform-origin: center;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
+        }
+
+        body .student-info .card,
+        body .extension-section,
+        body #testSection .test-card {
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+            will-change: auto;
+        }
+
+        body .student-info .card.slide-in-from-right,
+        body .extension-section.slide-in-from-right,
+        body #testSection .test-card.slide-in-from-right {
+            animation: none !important;
+        }
+
+        body .student-guide-card,
+        body .learning-main-panel,
+        body .student-checklist-panel,
+        body .student-resource-card {
+            opacity: 0;
+            transform: translateX(86px) scale(0.96);
+            filter: blur(10px);
+            will-change: transform, opacity, filter;
+        }
+
+        body .student-guide-card.slide-in-from-right,
+        body .learning-main-panel.slide-in-from-right,
+        body .student-checklist-panel.slide-in-from-right,
+        body .student-resource-card.slide-in-from-right {
+            animation: bridgeSlideRightIn 0.72s cubic-bezier(0.18, 0.9, 0.22, 1) both;
+        }
+
+        body .student-guide-card:nth-child(2).slide-in-from-right {
+            animation-delay: 0.08s;
+        }
+
+        body .student-guide-card:nth-child(3).slide-in-from-right {
+            animation-delay: 0.16s;
+        }
+
+        body .student-guide-card:nth-child(4).slide-in-from-right {
+            animation-delay: 0.24s;
+        }
+
+        body .student-resource-card:nth-child(2).slide-in-from-right {
+            animation-delay: 0.1s;
+        }
+
+        body .student-resource-card:nth-child(3).slide-in-from-right {
+            animation-delay: 0.2s;
+        }
+
+        body .student-info .card:nth-child(1).slide-in-from-right {
+            animation-delay: 0.04s !important;
+        }
+
+        body .student-info .card:nth-child(2).slide-in-from-right {
+            animation-delay: 0.12s !important;
+        }
+
+        body .student-info .card:nth-child(3).slide-in-from-right {
+            animation-delay: 0.20s !important;
+        }
+
+        body .student-info .card:nth-child(4).slide-in-from-right {
+            animation-delay: 0.28s !important;
+        }
+
+        body .student-info .card:nth-child(5).slide-in-from-right {
+            animation-delay: 0.36s !important;
+        }
+
+        body .student-info .card:nth-child(6).slide-in-from-right {
+            animation-delay: 0.44s !important;
+        }
+
+        body .student-info .card:nth-child(7).slide-in-from-right {
+            animation-delay: 0.52s !important;
+        }
+
+        body .student-info .card:nth-child(8).slide-in-from-right {
+            animation-delay: 0.60s !important;
+        }
+
+        body .student-info .card:hover {
+            transform: perspective(900px) translateY(-10px) rotateX(var(--card-tilt-x, 3deg)) rotateY(var(--card-tilt-y, -2deg)) scale(1.025) !important;
+            box-shadow: 0 24px 54px rgba(37, 99, 235, 0.2) !important;
+            filter: saturate(1.08);
+        }
+
+        body .student-info .card.card-clicked {
+            animation: statCardClick 0.55s cubic-bezier(0.18, 0.9, 0.22, 1.2) both;
+        }
+
+        @keyframes statCardClick {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            }
+
+            45% {
+                transform: perspective(900px) translateY(-14px) rotateX(5deg) rotateY(-5deg) scale(1.055);
+                box-shadow: 0 28px 68px rgba(37, 99, 235, 0.26);
+            }
+
+            72% {
+                transform: perspective(900px) translateY(2px) scale(0.985);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bridgeSlideRightIn {
+            from {
+                opacity: 0;
+                transform: translateX(110px) scale(0.94);
+                filter: blur(10px);
+            }
+
+            68% {
+                opacity: 1;
+                transform: translateX(-8px) scale(1.01);
+                filter: blur(0);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @media(max-width: 640px) {
+
+            body .student-info,
+            body:has(.student-sidebar) .student-info {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 14px !important;
+                width: 100% !important;
+            }
+
+            body .student-info .card,
+            body:has(.student-sidebar) .student-info .card {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                padding: 18px !important;
+                text-align: left !important;
+            }
+
+            body .student-info .card p,
+            body .student-info .card h3 {
+                white-space: normal !important;
+                word-break: normal !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            body .student-info .progress-card {
+                grid-column: auto !important;
+                grid-row: auto !important;
+                grid-template-columns: 1fr !important;
+            }
+
+            body .student-info .progress-card .progress-pie,
+            body .student-info .progress-card #studentProgress {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            body .student-info .progress-card .progress-pie {
+                margin: 8px 0 4px !important;
+            }
+        }
+
+        @media(max-width: 980px) {
+            body:has(.student-sidebar) .navbar {
+                position: sticky !important;
+                top: 0 !important;
+                order: 1 !important;
+                z-index: 220 !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar {
+                display: none !important;
+            }
+
+            body:has(.student-sidebar) .dashboard-container {
+                order: 3 !important;
+                padding-top: 18px !important;
+            }
+        }
+
+        .mobile-sidebar-toggle,
+        .mobile-sidebar-close {
+            display: none;
+        }
+
+        @media(max-width: 500px) {
+            body.mobile-sidebar-open {
+                overflow: hidden !important;
+            }
+
+            .mobile-sidebar-toggle {
+                display: inline-grid !important;
+                place-items: center !important;
+                width: 42px !important;
+                height: 42px !important;
+                flex: 0 0 42px !important;
+                padding: 0 !important;
+                border: 1px solid rgba(11, 59, 189, 0.18) !important;
+                border-radius: 10px !important;
+                background: rgba(255, 255, 255, 0.96) !important;
+                box-shadow: 0 8px 20px rgba(7, 17, 31, 0.12) !important;
+                cursor: pointer;
+                gap: 4px;
+            }
+
+            .mobile-sidebar-toggle span {
+                display: block;
+                width: 18px;
+                height: 2px;
+                border-radius: 999px;
+                background: #07111f !important;
+            }
+
+            .mobile-sidebar-close {
+                display: inline-grid !important;
+                place-items: center !important;
+                position: absolute;
+                top: 16px;
+                right: 16px;
+                width: 38px !important;
+                height: 38px !important;
+                padding: 0 !important;
+                border: 1px solid rgba(255, 255, 255, 0.28) !important;
+                border-radius: 10px !important;
+                background: rgba(255, 255, 255, 0.14) !important;
+                color: #ffffff !important;
+                font-size: 28px !important;
+                line-height: 1 !important;
+                box-shadow: none !important;
+                cursor: pointer;
+                z-index: 3;
+            }
+
+            body:has(.student-sidebar) .student-sidebar {
+                display: block !important;
+                position: fixed !important;
+                inset: 0 auto 0 0 !important;
+                width: min(320px, 86vw) !important;
+                height: 100vh !important;
+                padding-top: 72px !important;
+                transform: translateX(-105%);
+                transition: transform 0.26s ease !important;
+                z-index: 500 !important;
+                box-shadow: 24px 0 60px rgba(0, 0, 0, 0.34) !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar .sidebar-logo {
+                display: none !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+                overflow: visible !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a,
+            body:has(.student-sidebar) .student-side-nav button {
+                min-height: 54px !important;
+                justify-content: flex-start !important;
+                gap: 16px !important;
+                padding: 0 18px !important;
+                font-size: 17px !important;
+                text-align: left !important;
+                white-space: nowrap !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a[href="student-extra-time.html"] {
+                display: flex !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon {
+                display: inline-grid !important;
+            }
+
+            body.mobile-sidebar-open:has(.student-sidebar) .student-sidebar {
+                transform: translateX(0);
+            }
+
+            body.mobile-sidebar-open::after {
+                content: "" !important;
+                position: fixed;
+                inset: 0;
+                display: block !important;
+                background: rgba(7, 17, 31, 0.58) !important;
+                z-index: 490 !important;
+                pointer-events: auto !important;
+                animation: none !important;
+            }
+        }
+
+        .sidebar-collapse-toggle {
+            display: none;
+        }
+
+        @media(min-width: 981px) {
+            body:has(.student-sidebar) {
+                --sidebar-expanded-width: 260px;
+                --sidebar-collapsed-width: 92px;
+                grid-template-columns: var(--sidebar-expanded-width) minmax(0, 1fr) !important;
+                transition: grid-template-columns 0.24s ease;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) {
+                grid-template-columns: var(--sidebar-collapsed-width) minmax(0, 1fr) !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar {
+                width: var(--sidebar-expanded-width) !important;
+                display: flex !important;
+                flex-direction: column !important;
+                padding: 28px 0 16px !important;
+                background: #ffffff !important;
+                color: #0b4b5a !important;
+                border-right: 1px solid #e8edf3 !important;
+                box-shadow: 8px 0 24px rgba(7, 17, 31, 0.06) !important;
+                transition: width 0.24s ease, box-shadow 0.24s ease;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .student-sidebar {
+                width: var(--sidebar-collapsed-width) !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar::before {
+                display: none !important;
+            }
+
+            body:has(.student-sidebar) .sidebar-logo {
+                min-height: 72px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                padding: 0 20px 28px !important;
+            }
+
+            body:has(.student-sidebar) .sidebar-logo img {
+                width: 170px !important;
+                max-height: 74px !important;
+                object-fit: contain !important;
+                object-position: left center !important;
+                filter: none !important;
+            }
+
+            body:has(.student-sidebar) .sidebar-logo::before {
+                content: "IB";
+                width: 48px;
+                height: 48px;
+                display: none;
+                place-items: center;
+                border: 4px solid #5edc96;
+                border-radius: 50%;
+                color: #0b4b5a;
+                font-size: 16px;
+                font-weight: 900;
+                letter-spacing: 0;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .sidebar-logo {
+                justify-content: center !important;
+                padding: 0 0 30px !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .sidebar-logo img {
+                display: none !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .sidebar-logo::before {
+                display: grid;
+            }
+
+            body:has(.student-sidebar) .student-side-nav {
+                gap: 12px !important;
+                padding: 0 12px !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a,
+            body:has(.student-sidebar) .student-side-nav button {
+                min-height: 58px !important;
+                gap: 16px !important;
+                padding: 0 12px !important;
+                border-radius: 8px !important;
+                background: transparent !important;
+                color: #6f7f91 !important;
+                font-size: 18px !important;
+                font-weight: 700 !important;
+                line-height: 1.2 !important;
+                transform: none !important;
+                white-space: nowrap !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a span:not(.side-icon),
+            body:has(.student-sidebar) .student-side-nav button span:not(.side-icon) {
+                color: inherit !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a::before,
+            body:has(.student-sidebar) .student-side-nav button::before {
+                display: none !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active,
+            body:has(.student-sidebar) .student-side-nav button.active {
+                background: transparent !important;
+                color: #0b4b5a !important;
+                font-weight: 800 !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a:hover,
+            body:has(.student-sidebar) .student-side-nav button:hover {
+                background: rgba(94, 220, 150, 0.10) !important;
+                color: #0b4b5a !important;
+                transform: none !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon {
+                width: 44px !important;
+                height: 44px !important;
+                flex: 0 0 44px !important;
+                border-radius: 8px !important;
+                background: transparent !important;
+                color: #8996a3 !important;
+                font-size: 18px !important;
+                font-weight: 900 !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon svg {
+                width: 25px;
+                height: 25px;
+                display: block;
+                fill: currentColor;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active .side-icon,
+            body:has(.student-sidebar) .student-side-nav button.active .side-icon,
+            body:has(.student-sidebar) .student-side-nav a:hover .side-icon,
+            body:has(.student-sidebar) .student-side-nav button:hover .side-icon {
+                color: #5edc96 !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .student-side-nav {
+                padding: 0 0 !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .student-side-nav a,
+            body.sidebar-collapsed:has(.student-sidebar) .student-side-nav button {
+                justify-content: center !important;
+                gap: 0 !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .student-side-nav a span:not(.side-icon),
+            body.sidebar-collapsed:has(.student-sidebar) .student-side-nav button span:not(.side-icon),
+            body.sidebar-collapsed:has(.student-sidebar) .collapse-label {
+                width: 0 !important;
+                opacity: 0 !important;
+                overflow: hidden !important;
+                pointer-events: none !important;
+            }
+
+            .sidebar-collapse-toggle {
+                width: calc(100% - 32px) !important;
+                min-height: 48px !important;
+                margin: auto 16px 0 !important;
+                padding: 0 10px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 16px !important;
+                border: 0 !important;
+                border-radius: 8px !important;
+                background: transparent !important;
+                color: #0b4b5a !important;
+                box-shadow: none !important;
+                font-size: 18px !important;
+                font-weight: 800 !important;
+                cursor: pointer;
+                transform: none !important;
+            }
+
+            .sidebar-collapse-toggle:hover {
+                background: rgba(94, 220, 150, 0.10) !important;
+                color: #5edc96 !important;
+                box-shadow: none !important;
+                transform: none !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .sidebar-collapse-toggle {
+                width: 100% !important;
+                justify-content: center !important;
+                margin: auto 0 0 !important;
+                padding: 0 !important;
+            }
+
+            .collapse-icon {
+                position: relative;
+                width: 34px;
+                height: 24px;
+                flex: 0 0 34px;
+                display: inline-block;
+            }
+
+            .collapse-icon::before,
+            .collapse-icon::after {
+                content: "";
+                position: absolute;
+                top: 6px;
+                width: 10px;
+                height: 10px;
+                border-left: 3px solid currentColor;
+                border-bottom: 3px solid currentColor;
+                transform: rotate(45deg);
+            }
+
+            .collapse-icon::before {
+                left: 7px;
+            }
+
+            .collapse-icon::after {
+                left: 18px;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .collapse-icon::before,
+            body.sidebar-collapsed:has(.student-sidebar) .collapse-icon::after {
+                border-left: 0;
+                border-bottom: 0;
+                border-right: 3px solid currentColor;
+                border-top: 3px solid currentColor;
+            }
+        }
+
+        @media(min-width: 981px) {
+            body:has(.student-sidebar) .student-sidebar button.sidebar-collapse-toggle.sidebar-collapse-toggle {
+                background: transparent !important;
+                color: #0b4b5a !important;
+                box-shadow: none !important;
+                border: 0 !important;
+                transform: none !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar button.sidebar-collapse-toggle.sidebar-collapse-toggle:hover {
+                background: rgba(94, 220, 150, 0.10) !important;
+                color: #5edc96 !important;
+                box-shadow: none !important;
+                transform: none !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar button.sidebar-collapse-toggle.sidebar-collapse-toggle span,
+            body:has(.student-sidebar) .student-sidebar button.sidebar-collapse-toggle.sidebar-collapse-toggle .collapse-icon {
+                color: inherit !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active .side-icon,
+            body:has(.student-sidebar) .student-side-nav button.active .side-icon {
+                background: transparent !important;
+            }
+        }
+    </style>
+    <script>
+        function openMobileSidebar() {
+            document.body.classList.add("mobile-sidebar-open");
+            document.querySelector(".mobile-sidebar-toggle")?.setAttribute("aria-expanded", "true");
+        }
+
+        function closeMobileSidebar() {
+            document.body.classList.remove("mobile-sidebar-open");
+            document.querySelector(".mobile-sidebar-toggle")?.setAttribute("aria-expanded", "false");
+        }
+
+        const desktopSidebarStorageKey = "internbootStudentSidebarCollapsed";
+
+        function setDesktopSidebarCollapsed(isCollapsed) {
+            document.body.classList.toggle("sidebar-collapsed", isCollapsed);
+            const button = document.querySelector(".sidebar-collapse-toggle");
+
+            if (button) {
+                button.setAttribute("aria-expanded", String(!isCollapsed));
+                button.setAttribute("aria-label", isCollapsed ? "Expand sidebar" : "Collapse sidebar");
+            }
+        }
+
+        function toggleDesktopSidebar() {
+            const isCollapsed = !document.body.classList.contains("sidebar-collapsed");
+            setDesktopSidebarCollapsed(isCollapsed);
+
+            try {
+                localStorage.setItem(desktopSidebarStorageKey, isCollapsed ? "true" : "false");
+            } catch (error) {
+                // Ignore storage errors in restricted browsing modes.
+            }
+        }
+
+        try {
+            setDesktopSidebarCollapsed(localStorage.getItem(desktopSidebarStorageKey) === "true");
+        } catch (error) {
+            setDesktopSidebarCollapsed(false);
+        }
+
+        function scrollStudentDashboardTo(targetSection) {
+            const dashboardScroller = document.getElementById("dashboardHome");
+            const dashboardScrolls = dashboardScroller
+                && dashboardScroller.contains(targetSection)
+                && dashboardScroller.scrollHeight > dashboardScroller.clientHeight + 1;
+
+            if (dashboardScrolls) {
+                const targetTop = targetSection === dashboardScroller
+                    ? 0
+                    : dashboardScroller.scrollTop
+                    + targetSection.getBoundingClientRect().top
+                    - dashboardScroller.getBoundingClientRect().top;
+
+                dashboardScroller.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+                return;
+            }
+
+            targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        const studentNavItems = Array.from(document.querySelectorAll(".student-side-nav a[href^='#'], .student-side-nav button"));
+
+        studentNavItems.forEach(item => {
+            item.addEventListener("click", event => {
+                const navItem = event.currentTarget;
+
+                if (navItem.dataset.focusBell === "true") {
+                    return;
+                }
+
+                const targetId = navItem.getAttribute("href")?.slice(1);
+                const targetSection = targetId ? document.getElementById(targetId) : null;
+
+                if (targetSection) {
+                    event.preventDefault();
+                    scrollStudentDashboardTo(targetSection);
+
+                    if (window.history && typeof window.history.pushState === "function") {
+                        window.history.pushState(null, "", `#${targetId}`);
+                    }
+                }
+
+                studentNavItems.forEach(nav => nav.classList.remove("active"));
+                navItem.classList.add("active");
+                closeMobileSidebar();
+            });
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeMobileSidebar();
+            }
+        });
+
+        document.querySelectorAll(".student-info .card").forEach(card => {
+            card.addEventListener("mousemove", event => {
+                const rect = card.getBoundingClientRect();
+                const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+                const y = ((event.clientY - rect.top) / rect.height - 0.5) * -8;
+                card.style.setProperty("--card-tilt-x", `${y.toFixed(2)}deg`);
+                card.style.setProperty("--card-tilt-y", `${x.toFixed(2)}deg`);
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.removeProperty("--card-tilt-x");
+                card.style.removeProperty("--card-tilt-y");
+            });
+
+            card.addEventListener("click", () => {
+                card.classList.remove("card-clicked");
+                void card.offsetWidth;
+                card.classList.add("card-clicked");
+            });
+
+            card.addEventListener("animationend", () => {
+                card.classList.remove("card-clicked");
+            });
+        });
+
+        const rightSlideCards = document.querySelectorAll(".student-guide-card, .learning-main-panel, .student-checklist-panel, .student-resource-card, .student-info .card, .extension-section, #testSection .test-card");
+
+        if ("IntersectionObserver" in window) {
+            const cardRevealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    entry.target.classList.add("slide-in-from-right");
+                    observer.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.16,
+                rootMargin: "0px 0px -6% 0px"
+            });
+
+            rightSlideCards.forEach(card => cardRevealObserver.observe(card));
+        } else {
+            rightSlideCards.forEach(card => card.classList.add("slide-in-from-right"));
+        }
+    </script>
+    <style>
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden !important;
+            margin: 0;
+        }
+
+        @media (max-width: 500px) {
+            body:has(.student-sidebar) {
+                background: linear-gradient(135deg, #06163f 0%, #092761 48%, #0b4fb3 100%) !important;
+            }
+
+            body:has(.student-sidebar) .navbar {
+                width: 100vw !important;
+                max-width: 100vw !important;
+                left: 0 !important;
+                right: 0 !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+            }
+
+            body:has(.student-sidebar) .dashboard-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 18px 14px !important;
+            }
+
+            .welcome-box,
+            .student-guide-card,
+            .student-learning-hub,
+            .student-resource-grid,
+            .extension-section,
+            .student-info,
+            .test-section {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar {
+                background: linear-gradient(180deg, #06163f 0%, #092761 55%, #0b4fb3 100%) !important;
+                border-radius: 0 !important;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body:has(.student-sidebar) .student-sidebar {
+                background: #ffffff !important;
+                width: 280px !important;
+                padding: 70px 28px 24px !important;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.22) !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav {
+                gap: 34px !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a,
+            body:has(.student-sidebar) .student-side-nav button {
+                color: #7b8797 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                border: none !important;
+                font-size: 24px !important;
+                font-weight: 800 !important;
+                gap: 28px !important;
+                padding: 0 !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active {
+                color: #064452 !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active .side-icon svg {
+                fill: #57d88f !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon svg {
+                fill: #8a96a6 !important;
+                width: 24px !important;
+                height: 24px !important;
+            }
+
+            body:has(.student-sidebar) .sidebar-collapse-toggle {
+                position: absolute !important;
+                bottom: 28px !important;
+                left: 28px !important;
+                color: #064452 !important;
+                background: transparent !important;
+                font-size: 24px !important;
+                font-weight: 800 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            .mobile-sidebar-close {
+                color: #064452 !important;
+                background: transparent !important;
+                border: none !important;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body:has(.student-sidebar) .student-sidebar {
+                display: block !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                width: 280px !important;
+                height: 100vh !important;
+                padding: 80px 28px 30px !important;
+                background: #ffffff !important;
+                transform: translateX(-105%);
+                z-index: 9999 !important;
+                overflow-y: auto !important;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.25) !important;
+            }
+
+            body.mobile-sidebar-open:has(.student-sidebar) .student-sidebar {
+                transform: translateX(0) !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav {
+                display: grid !important;
+                gap: 34px !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a,
+            body:has(.student-sidebar) .student-side-nav button {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 28px !important;
+                width: 100% !important;
+                min-height: 44px !important;
+                padding: 0 !important;
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                text-decoration: none !important;
+                color: #7b8797 !important;
+                font-size: 24px !important;
+                font-weight: 800 !important;
+                white-space: nowrap !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a span:not(.side-icon),
+            body:has(.student-sidebar) .student-side-nav button span:not(.side-icon) {
+                display: inline !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                width: auto !important;
+                color: inherit !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon {
+                display: inline-flex !important;
+                width: 28px !important;
+                min-width: 28px !important;
+                height: 28px !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon svg {
+                width: 26px !important;
+                height: 26px !important;
+                fill: #8a96a6 !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active {
+                color: white !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a.active .side-icon svg {
+                fill: #57d88f !important;
+            }
+
+            body:has(.student-sidebar) .sidebar-collapse-toggle {
+                display: flex !important;
+                position: absolute !important;
+                bottom: 28px !important;
+                left: 28px !important;
+                gap: 18px !important;
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                color: #064452 !important;
+                font-size: 24px !important;
+                font-weight: 800 !important;
+            }
+
+            .mobile-sidebar-close {
+                color: #064452 !important;
+                background: transparent !important;
+                border: 0 !important;
+            }
+        }
+
+        /* Sidebar White Theme */
+        .student-sidebar {
+            background: #ffffff !important;
+            border-right: 1px solid #e5e7eb !important;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* Menu Links */
+        .student-side-nav a,
+        .student-side-nav button {
+            color: #1f2937 !important;
+            background: transparent !important;
+        }
+
+        /* Icons */
+        .student-side-nav .side-icon svg {
+            fill: #1f2937 !important;
+        }
+
+        /* Active Menu */
+        .student-side-nav a.active,
+        .student-side-nav button.active {
+            background: #eef2ff !important;
+            color: #2563eb !important;
+            border-radius: 10px !important;
+        }
+
+        /* Hover */
+        .student-side-nav a:hover,
+        .student-side-nav button:hover {
+            background: #f3f4f6 !important;
+            color: #2563eb !important;
+        }
+
+        /* Active icon */
+        .student-side-nav a.active .side-icon svg {
+            fill: #2563eb !important;
+        }
+
+        /* Collapse button */
+        .sidebar-collapse-toggle {
+            background: #ffffff !important;
+            color: #1f2937 !important;
+            border-top: 1px solid #e5e7eb !important;
+        }
+
+        @media (max-width: 980px) {
+            .student-sidebar {
+                background: #ffffff !important;
+            }
+
+            .mobile-sidebar-close {
+                color: #1f2937 !important;
+                background: #f3f4f6 !important;
+                border: 1px solid #d1d5db !important;
+            }
+        }
+    </style>
+    <style>
+        /* FINAL STUDENT NAVBAR ADMIN MATCH */
+        body:has(.student-sidebar) .navbar,
+        body .navbar {
+            position: sticky !important;
+            top: 16px !important;
+            z-index: 100 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            box-sizing: border-box !important;
+            min-height: 72px !important;
+            display: grid !important;
+            grid-template-columns: auto minmax(0, 1fr) auto !important;
+            align-items: center !important;
+            gap: 24px !important;
+            padding: 10px 28px !important;
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color: #000000 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: none !important;
+            backdrop-filter: blur(16px);
+        }
+
+        body:has(.student-sidebar) .navbar::before,
+        body .navbar::before {
+            content: "";
+            display: block !important;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -16px;
+            height: 16px;
+            background: linear-gradient(90deg, #ffffff, #2f80ff, #0b3bbd);
+            z-index: 1;
+        }
+
+        body:has(.student-sidebar) .navbar .nav-brand,
+        body .navbar .nav-brand {
+            grid-column: 1 !important;
+            justify-self: start !important;
+            min-width: 0 !important;
+            margin-left: -12px !important;
+            color: #000000 !important;
+        }
+
+        body:has(.student-sidebar) .navbar .nav-brand img,
+        body .navbar .nav-brand img {
+            display: block !important;
+            width: min(240px, 52vw) !important;
+            max-height: 56px !important;
+            object-fit: contain !important;
+            object-position: left center !important;
+            filter: none !important;
+        }
+
+        body:has(.student-sidebar) .navbar h2,
+        body:has(.student-sidebar) .navbar .nav-brand::before,
+        body .navbar h2,
+        body .navbar .nav-brand::before {
+            display: none !important;
+        }
+
+        body:has(.student-sidebar) .navbar .nav-actions,
+        body .navbar .nav-actions {
+            grid-column: 3 !important;
+            justify-self: end !important;
+            flex-direction: row !important;
+            min-width: max-content !important;
+        }
+
+        body:has(.student-sidebar) .notification-icon-btn {
+            background: #ffffff !important;
+            color: #0b3bbd !important;
+            box-shadow: 0 12px 28px rgba(47, 128, 255, 0.22) !important;
+        }
+
+        body:has(.student-sidebar) .logout-btn {
+            background: #0b3bbd !important;
+            color: #ffffff !important;
+            border-color: rgba(11, 59, 189, 0.18) !important;
+            border-radius: 10px !important;
+        }
+
+        body:has(.student-sidebar) .logout-btn:hover,
+        body:has(.student-sidebar) .logout-btn:focus-visible {
+            background: #0b3bbd !important;
+            color: #ffffff !important;
+            box-shadow: 0 12px 28px rgba(47, 128, 255, 0.22) !important;
+        }
+
+        body:has(.student-sidebar) .dashboard-hero::after {
+            content: none !important;
+            display: none !important;
+        }
+        body:has(.student-sidebar) .dashboard-hero {
+            display: block !important;
+            min-height: 126px !important;
+            margin-bottom: 20px !important;
+            padding: 22px 28px !important;
+        }
+
+        body:has(.student-sidebar) .dashboard-hero h1 {
+            font-size: clamp(28px, 3vw, 42px) !important;
+            line-height: 1.08 !important;
+            margin-bottom: 0 !important;
+        }
+
+        body:has(.student-sidebar) .dashboard-hero>div:first-child,
+        body:has(.student-sidebar) .dashboard-hero h1 {
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+
+        body:has(.student-sidebar) .dashboard-hero p {
+            max-width: min(900px, 100%) !important;
+        }
+
+        body:has(.student-sidebar) .student-info {
+            align-items: stretch !important;
+            grid-auto-rows: 170px !important;
+        }
+
+        body:has(.student-sidebar) .student-info .card,
+        body:has(.student-sidebar) .student-info .result-card,
+        body:has(.student-sidebar) .student-info .progress-card {
+            height: 170px !important;
+            min-height: 170px !important;
+            align-self: stretch !important;
+        }
+
+        body:has(.student-sidebar) .dashboard-container {
+            padding-top: 52px !important;
+        }
+
+        @media (max-width: 980px) {
+            body:has(.student-sidebar) .dashboard-container {
+                padding-top: 34px !important;
+            }
+        }
+        @media (min-width: 981px) {
+            body:has(.student-sidebar) .navbar {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            body:has(.student-sidebar) {
+                --sidebar-expanded-width: 220px !important;
+                --sidebar-collapsed-width: 78px !important;
+                grid-template-columns: var(--sidebar-expanded-width) minmax(0, 1fr) !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) {
+                grid-template-columns: var(--sidebar-collapsed-width) minmax(0, 1fr) !important;
+            }
+
+            body:has(.student-sidebar) .student-sidebar {
+                width: var(--sidebar-expanded-width) !important;
+            }
+
+            body.sidebar-collapsed:has(.student-sidebar) .student-sidebar {
+                width: var(--sidebar-collapsed-width) !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav a,
+            body:has(.student-sidebar) .student-side-nav button {
+                gap: 12px !important;
+                padding: 0 10px !important;
+                font-size: 16px !important;
+            }
+
+            body:has(.student-sidebar) .student-side-nav .side-icon {
+                width: 40px !important;
+                height: 40px !important;
+                flex: 0 0 40px !important;
+            }
+
+            body:has(.student-sidebar) .sidebar-collapse-toggle {
+                width: calc(100% - 24px) !important;
+                margin-left: 12px !important;
+                margin-right: 12px !important;
+                font-size: 16px !important;
+            }
+        }
+    </style>
+
+</body>
+
+</html>
+
+

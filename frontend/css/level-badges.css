@@ -1,0 +1,256 @@
+.selected-level-badge {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    color: #111a78;
+    container-type: inline-size;
+    isolation: isolate;
+    overflow: visible;
+}
+
+.selected-level-badge img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.selected-badge-course,
+.selected-badge-stars,
+.selected-badge-ribbon-label {
+    position: absolute;
+    z-index: 2;
+    font-family: 'Outfit', Arial, sans-serif;
+    text-align: center;
+    pointer-events: none;
+}
+
+.selected-badge-course {
+    top: 39%;
+    left: 21%;
+    width: 58%;
+    min-height: 9%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111a78;
+    font-size: 18px;
+    font-size: clamp(11px, 5.4cqw, 19px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.selected-badge-course.is-long {
+    font-size: 14px;
+    font-size: clamp(8px, 4.1cqw, 15px);
+    line-height: 1.02;
+}
+
+.selected-badge-stars {
+    top: 48.2%;
+    left: 20%;
+    width: 60%;
+    color: #ff3131;
+    font-size: 28px;
+    font-size: clamp(17px, 7.4cqw, 30px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.selected-badge-ribbon-label {
+    top: 67.2%;
+    color: #ffffff;
+    font-size: 13px;
+    font-size: clamp(7px, 3.5cqw, 13px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 74, 88, 0.28);
+}
+
+.selected-badge-ribbon-label.level {
+    left: 15%;
+    width: 32%;
+    transform: rotate(31deg);
+}
+
+.selected-badge-ribbon-label.completed {
+    right: 11.5%;
+    width: 36%;
+    transform: rotate(-31deg);
+}
+
+.student-badge-list {
+    grid-template-columns: 1fr !important;
+}
+
+.student-badge-course-group {
+    display: grid;
+    gap: 18px;
+}
+
+.student-badge-course-group+.student-badge-course-group {
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #dce7f5;
+}
+
+.student-badge-course-head,
+.course-badge-track-head,
+.ab-course-badge-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.student-badge-course-head h3,
+.course-badge-track-head strong,
+.ab-course-badge-head h3 {
+    color: #07111f;
+}
+
+.student-badge-course-head span,
+.course-badge-track-head span,
+.ab-course-badge-head span {
+    color: #536070;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.student-badge-course-grid,
+.ab-course-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.course-badge-tracks {
+    display: grid;
+    gap: 18px;
+}
+
+.course-badge-track {
+    display: grid;
+    gap: 10px;
+}
+
+.course-badge-track-levels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.course-badge-track-level {
+    min-height: 68px;
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    padding: 10px 6px;
+    border: 1px solid #dce7f5;
+    border-radius: 8px;
+    background: #f8fbff;
+    color: #94a3b8;
+    text-align: center;
+    font-weight: 800;
+}
+
+.course-badge-track-level.earned {
+    border-color: #9ddfeb;
+    background: #e8fbff;
+    color: #087d90;
+}
+
+.course-badge-track-level span {
+    font-size: 12px;
+}
+
+.ab-badge-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+}
+
+.ab-course-badge-group {
+    display: grid;
+    gap: 16px;
+}
+
+.ab-course-badge-group+.ab-course-badge-group {
+    padding-top: 20px;
+    border-top: 1px solid #dce7f5;
+}
+
+.ab-badge-card {
+    padding: 14px;
+}
+
+.ab-badge-card .selected-level-badge {
+    width: min(100%, 300px);
+}
+
+.ab-badge-details {
+    display: grid;
+    gap: 5px;
+    padding-top: 10px;
+}
+
+.ab-badge-details h4 {
+    color: #07111f;
+    font-size: 17px;
+}
+
+.ab-badge-details p {
+    color: #536070;
+    font-size: 13px;
+}
+
+.ab-course-level-summary {
+    display: grid;
+    gap: 7px;
+}
+
+.ab-course-level-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ab-course-level-row>span {
+    min-width: 84px;
+    max-width: 130px;
+    overflow: hidden;
+    color: #536070;
+    font-size: 12px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+
+    .student-badge-course-head,
+    .course-badge-track-head,
+    .ab-course-badge-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .course-badge-track-levels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .selected-level-badge {
+        width: min(100%, 280px);
+    }
+}

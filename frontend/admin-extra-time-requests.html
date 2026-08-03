@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Extra Time Requests - InternBoot Admin</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="css/premium-dashboard.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            color: #06163f;
+            padding: 24px;
+        }
+
+        .request-page {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #06163f;
+            color: #ffffff;
+        }
+
+        .request-header h1 {
+            font-size: 28px;
+            line-height: 1.15;
+            color: #ffffff !important;
+        }
+
+        .back-btn {
+            color: #0b3bbd;
+            background: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 10px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .request-card {
+            padding: 20px;
+            background: #f4f5f1;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.12);
+            overflow-x: auto;
+        }
+
+        .request-card h2 {
+            margin-bottom: 16px;
+            color: #06163f;
+        }
+
+        table {
+            width: 100%;
+            min-width: 960px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: #06163f;
+            color: #ffffff;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #dbe3ef;
+        }
+
+        td {
+            color: #06163f;
+        }
+
+        .primary-btn {
+            margin: 4px;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 999px;
+            background: #0b3bbd;
+            color: #ffffff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            min-width: 76px;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 800;
+        }
+
+        .status-badge.pass {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-badge.fail {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 14px;
+            }
+
+            .request-header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .request-header h1 {
+                font-size: 24px;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="request-page" id="adminExtraTimeRequestsPage">
+        <header class="request-header">
+            <h1>Extra Time Requests</h1>
+            <a class="back-btn" href="admindashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="request-card" id="extensionRequestsPanel">
+            <h2>Student Extra Time Requests</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Requested Until</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="extensionRequestTableBody">
+                    <tr>
+                        <td colspan="7">Loading requests...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js?v=45"></script>
+</body>
+
+</html>
+

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Recently Enrolled Students</title>
+    <link rel="icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="css/premium-dashboard.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            color: #06163f;
+            padding: 24px;
+        }
+
+        .students-page {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .students-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #06163f;
+            color: #ffffff;
+        }
+
+        .students-header h1 {
+            font-size: 28px;
+            line-height: 1.15;
+            color: #ffffff !important;
+        }
+
+        .back-btn {
+            color: #0b3bbd;
+            background: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 10px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .students-card {
+            padding: 20px;
+            background: #f4f5f1;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.12);
+            overflow-x: auto;
+        }
+
+        .student-table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .student-table-toolbar h2 {
+            margin-bottom: 8px;
+        }
+
+        .table-helper-text {
+            color: #43516b;
+            font-weight: 700;
+        }
+
+        .student-filter-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .student-filter-row input {
+            width: min(300px, 100%);
+            min-height: 44px;
+            padding: 11px 12px;
+            border: 1px solid #d6deea;
+            border-radius: 8px;
+            outline: none;
+            background: #ffffff;
+            color: #06163f;
+        }
+
+        .student-filter-row input:focus {
+            border-color: #0b3bbd;
+            box-shadow: 0 0 0 3px rgba(11, 59, 189, 0.12);
+        }
+
+        table {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: #06163f;
+            color: #ffffff;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #dbe3ef;
+        }
+
+        td {
+            color: #06163f;
+        }
+
+        .primary-btn {
+            margin-top: 16px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 999px;
+            background: #0b3bbd;
+            color: #ffffff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 14px;
+            }
+
+            .students-header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .students-header h1 {
+                font-size: 24px;
+            }
+
+            .back-btn,
+            .student-filter-row,
+            .student-filter-row input,
+            .primary-btn {
+                width: 100%;
+            }
+
+            .back-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="students-page" id="adminStudentsPage">
+        <header class="students-header">
+            <h1>Recently Enrolled Students</h1>
+            <a class="back-btn" href="admindashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="students-card" id="studentsPanel">
+            <div class="student-table-toolbar">
+                <div>
+                    <h2>Students</h2>
+                    <p class="table-helper-text" id="studentTableInfo">Loading students...</p>
+                </div>
+
+                <div class="student-filter-row">
+                    <input type="text" id="studentSearchInput" placeholder="Search by ID, name or email"
+                        oninput="searchRecentStudents()">
+                    <input type="text" id="courseSearchInput" placeholder="Filter by course"
+                        oninput="searchRecentStudents()">
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <tr>
+                        <td colspan="4">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="primary-btn" id="studentReadMoreBtn" type="button" onclick="showMoreRecentStudents()">
+                Read More
+            </button>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js?v=45"></script>
+</body>
+
+</html>
+

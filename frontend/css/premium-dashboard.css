@@ -1,0 +1,207 @@
+/* Premium Dashboard Styles Override - Light Theme based on Logo */
+:root {
+    --bg-color: #f4f7fc;
+    --surface-color: rgba(255, 255, 255, 0.75);
+    --surface-border: rgba(255, 255, 255, 0.6);
+    --primary: #0b3bbd;
+    --primary-glow: rgba(11, 59, 189, 0.25);
+    --secondary: #2f80ff;
+    --text-main: #07111f;
+    --text-muted: #536070;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+
+body {
+    background-color: var(--bg-color) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-bottom: 1px solid var(--surface-border) !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+.navbar h2, .nav-brand span {
+    color: var(--primary) !important;
+}
+
+.logout-btn {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: var(--danger) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+.logout-btn:hover {
+    background: var(--danger) !important;
+    color: #fff !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4) !important;
+}
+
+.notification-icon-btn, .extension-icon-btn {
+    background: rgba(47, 128, 255, 0.1) !important;
+    color: var(--primary) !important;
+}
+
+/* Cards and Panels - Glassmorphism */
+.welcome-box, .card, .test-card, .question-card, .instruction-panel, .review-summary, .extension-section, .message, .notification-item, .panel, .manage-card {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid #dce7f5 !important;
+    backdrop-filter: blur(15px) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+    border-radius: 16px !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.panel-h2{
+    color: #000 !important;
+}
+.card:hover, .test-card:hover, .question-card:hover, .manage-card:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    border-color: var(--secondary) !important;
+    box-shadow: 0 15px 40px rgba(11, 59, 189, 0.1), 0 0 20px rgba(47, 128, 255, 0.1) !important;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main) !important;
+}
+.welcome-box h1, .card h3, .test-card h3, .test-section h2, .panel h2, .manage-card h3 {
+    color: var(--primary) !important;
+}
+
+p, span, label, ul, li {
+    color: var(--text-muted) !important;
+}
+.card p {
+    color: var(--primary) !important;
+}
+
+/* Buttons */
+button:not(.logout-btn):not(.notification-icon-btn):not(.extension-icon-btn), .submit-test-btn, .start-now-btn, .jump-btn, .primary-btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 4px 15px var(--primary-glow) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+button:hover:not(.logout-btn):not(.notification-icon-btn):not(.extension-icon-btn), .submit-test-btn:hover, .start-now-btn:hover, .primary-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px var(--primary-glow) !important;
+}
+
+button:disabled, .start-now-btn:disabled {
+    background: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.review-btn { background: linear-gradient(135deg, var(--warning), #d97706) !important; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4) !important; }
+.save-next-btn { background: linear-gradient(135deg, var(--success), #059669) !important; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important; }
+
+/* Inputs and Forms */
+input, textarea, select {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid #cbd5e1 !important;
+    color: var(--text-main) !important;
+    border-radius: 8px !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(11, 59, 189, 0.1) !important;
+    outline: none !important;
+}
+
+/* Options */
+.option {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid #cbd5e1 !important;
+    transition: all 0.2s !important;
+}
+.option:hover {
+    background: rgba(47, 128, 255, 0.05) !important;
+    border-color: var(--primary) !important;
+}
+
+/* Modals */
+.preview-dialog {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid #dce7f5 !important;
+    backdrop-filter: blur(25px) !important;
+}
+.preview-header, .preview-footer { border-color: #dce7f5 !important; }
+.preview-item { background: rgba(255, 255, 255, 0.5) !important; border-color: #dce7f5 !important; }
+.preview-answer { background: rgba(47, 128, 255, 0.05) !important; color: var(--text-main) !important; }
+
+/* Notification popover */
+.notification-popover, .admin-alert-popover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid #dce7f5 !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+/* Admin Specific */
+table, th, td {
+    border-color: #dce7f5 !important;
+    color: var(--text-main) !important;
+}
+th { background: var(--primary) !important; color: white !important; }
+tr:hover td { background: rgba(47, 128, 255, 0.05) !important; }
+.admin-tab { background: transparent !important; color: var(--text-muted) !important; border: 1px solid #cbd5e1 !important; }
+.admin-tab.active { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+
+/* Dashboard Cards 3D Tilt */
+.tilt-element {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.1s;
+}
+
+.admin-body {
+    background: var(--bg-color) !important;
+}
+
+.admin-sidebar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-right: 1px solid #dce7f5 !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.02) !important;
+}
+.admin-sidebar::before {
+    display: none !important;
+}
+.admin-side-nav a, .admin-side-nav button {
+    color: var(--text-muted) !important;
+    border-radius: 8px !important;
+    margin: 0 10px !important;
+    width: auto !important;
+}
+.admin-side-nav a.active, .admin-side-nav button.active {
+    color: var(--primary) !important;
+    background: rgba(11, 59, 189, 0.08) !important;
+    font-weight: 600 !important;
+}
+.admin-side-nav a:hover, .admin-side-nav button:hover {
+    background: rgba(47, 128, 255, 0.05) !important;
+    color: var(--primary) !important;
+}
+.admin-side-nav a::before, .admin-side-nav button::before {
+    display: none !important;
+}
+.admin-body .side-icon {
+    background: rgba(11, 59, 189, 0.1) !important;
+    color: var(--primary) !important;
+}
+.admin-side-nav a.active .side-icon, .admin-side-nav button.active .side-icon {
+    background: var(--primary) !important;
+    color: white !important;
+}
